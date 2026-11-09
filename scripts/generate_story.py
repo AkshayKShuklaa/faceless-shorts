@@ -16,8 +16,10 @@ TEMPLATE_DIR = ROOT / "styles" / "tall-tale" / "example"
 
 
 def call_gemini(api_key: str, prompt: str) -> dict:
-    """Calls Gemini 2.0 Flash with JSON response mode."""
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={api_key}"
+    """Calls Gemini with JSON response mode, trying gemini-3.8-flash first then falling back."""
+    models_to_try = ["gemini-3.8-flash", "gemini-2.5-flash", "gemini-1.5-flash"]
+    last_err = None
+
     payload = {
         "contents": [
             {
@@ -31,25 +33,31 @@ def call_gemini(api_key: str, prompt: str) -> dict:
             "responseMimeType": "application/json"
         }
     }
+    data_bytes = json.dumps(payload).encode("utf-8")
 
-    req = urllib.request.Request(
-        url,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json"}
-    )
+    for model in models_to_try:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+        req = urllib.request.Request(
+            url,
+            data=data_bytes,
+            headers={"Content-Type": "application/json"}
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=45) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                candidate = data["candidates"][0]["content"]["parts"][0]["text"]
+                return json.loads(candidate)
+        except urllib.error.HTTPError as e:
+            err_body = e.read().decode("utf-8")
+            last_err = f"{model} returned {e.code}: {err_body}"
+            print(f"[AI Generator] {model} failed: {e.code}, trying next...", file=sys.stderr)
+            continue
+        except Exception as e:
+            last_err = str(e)
+            print(f"[AI Generator] {model} error: {e}, trying next...", file=sys.stderr)
+            continue
 
-    try:
-        with urllib.request.urlopen(req, timeout=45) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-            candidate = data["candidates"][0]["content"]["parts"][0]["text"]
-            return json.loads(candidate)
-    except urllib.error.HTTPError as e:
-        err_body = e.read().decode("utf-8")
-        print(f"Gemini API HTTP Error {e.code}: {err_body}", file=sys.stderr)
-        raise
-    except Exception as e:
-        print(f"Error calling Gemini API: {e}", file=sys.stderr)
-        raise
+    raise RuntimeError(f"All Gemini models failed. Last error: {last_err}")
 
 
 def build_shots_code(story: dict) -> str:

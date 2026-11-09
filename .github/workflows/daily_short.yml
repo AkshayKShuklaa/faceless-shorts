@@ -21,6 +21,7 @@ permissions:
 jobs:
   generate_and_upload:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
@@ -62,6 +63,7 @@ jobs:
         env:
           SOFTWARE_GL: "1"
           FPS: "30"
+          QS: "&res=0.75&aa=0&shadow=512"
           TOPIC_ID: ${{ github.event.inputs.topic_id }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |

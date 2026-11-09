@@ -112,8 +112,25 @@ else {
       const t0 = Date.now();
       for (let i = 0; i < n; i++) {
         const b = jpg(await P.ev(FRAME(a0 + i / FPS, flags.has('--draft') ? 0.8 : 0.93)));
-        if (!ff.stdin.write(b)) await new Promise((r) => ff.stdin.once('drain', r));
-        if (i % 150 === 0) process.stdout.write(`\r${i}/${n} frames`);
+        if (!ff.stdin.write(b)) {
+          await new Promise((r) => {
+            const onDrain = () => { cleanup(); r(); };
+            const onError = () => { cleanup(); r(); };
+            const to = setTimeout(() => { cleanup(); r(); }, 5000);
+            const cleanup = () => {
+              clearTimeout(to);
+              ff.stdin.removeListener('drain', onDrain);
+              ff.stdin.removeListener('error', onError);
+            };
+            ff.stdin.once('drain', onDrain);
+            ff.stdin.once('error', onError);
+          });
+        }
+        if (i % 60 === 0 || i === n - 1) {
+          const pct = Math.round((i / n) * 100);
+          const elapsed = ((Date.now() - t0) / 1000).toFixed(1);
+          console.log(`Render progress: ${i}/${n} frames (${pct}%) in ${elapsed}s`);
+        }
       }
       ff.stdin.end(); await new Promise((r) => ff.on('close', r));
       console.log(`\r${out} (${n} frames, ${hasMix ? 'with data/mix.wav' : 'SILENT: no data/mix.wav'}, ${((Date.now() - t0) / 1000).toFixed(0)} s)`);
