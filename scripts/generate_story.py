@@ -30,7 +30,10 @@ def call_gemini(api_key: str, prompt: str) -> dict:
         ],
         "generationConfig": {
             "temperature": 0.7,
-            "responseMimeType": "application/json"
+            "responseMimeType": "application/json",
+            "thinkingConfig": {
+                "thinkingBudget": 0
+            }
         }
     }
     data_bytes = json.dumps(payload).encode("utf-8")
