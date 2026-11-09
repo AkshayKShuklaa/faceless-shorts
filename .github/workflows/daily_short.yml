@@ -63,6 +63,7 @@ jobs:
           SOFTWARE_GL: "1"
           FPS: "30"
           TOPIC_ID: ${{ github.event.inputs.topic_id }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           xvfb-run -a python scripts/run_daily.py
 
@@ -79,6 +80,6 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action Bot"
-          git add data/topics.json
-          git commit -m "Update daily topics queue [skip ci]" || echo "No changes to commit"
+          git add data/topics.json projects/
+          git commit -m "Update daily topics queue and generated projects [skip ci]" || echo "No changes to commit"
           git push

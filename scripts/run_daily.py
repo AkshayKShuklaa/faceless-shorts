@@ -17,6 +17,14 @@ def main():
         print(f"Error: {TOPICS_FILE} not found.", file=sys.stderr)
         sys.exit(1)
 
+    # Check if Gemini AI story generation is enabled
+    if os.environ.get("GEMINI_API_KEY"):
+        try:
+            print("\n[Daily Runner] Checking AI story generation...")
+            subprocess.run([sys.executable, str(ROOT / "scripts" / "generate_story.py")], check=True)
+        except Exception as e:
+            print(f"Warning: Story generator error: {e}", file=sys.stderr)
+
     topics = json.loads(TOPICS_FILE.read_text(encoding="utf-8"))
     target_id = os.environ.get("TOPIC_ID", "").strip()
 
