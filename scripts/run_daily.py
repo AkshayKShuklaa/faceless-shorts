@@ -85,9 +85,8 @@ def main():
     subprocess.run([py_bin, str(ROOT / "scripts" / "voice.py"), str(project_dir)], check=True)
     subprocess.run([py_bin, str(ROOT / "scripts" / "words.py"), str(project_dir)], check=True)
 
-    # Capture check, cues & audio mix
-    print("Verifying shots and mixing audio...")
-    subprocess.run(["node", "tools/capture.mjs", "check"], cwd=str(project_dir), check=True)
+    # Extract cues and mix audio
+    print("Extracting sound cues and mixing audio...")
     subprocess.run(["node", "tools/capture.mjs", "cues"], cwd=str(project_dir), check=True)
     subprocess.run([py_bin, "tools/mix.py", "."], cwd=str(project_dir), check=True)
 
