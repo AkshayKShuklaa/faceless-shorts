@@ -1,0 +1,57 @@
+[
+  {
+    "id": "one-dollar-bank",
+    "title": "The Man Who Bought An Entire Bank For $1",
+    "hook": "In 2012, this man bought a massive bank for one dollar, and the city thought they ripped him off.",
+    "status": "posted",
+    "style": "tall-tale"
+  },
+  {
+    "id": "eiffel-tower-con",
+    "title": "The Man Who Sold The Eiffel Tower (Twice!)",
+    "hook": "In 1925, this con artist sold the Eiffel Tower for millions in cash. And then he did it again.",
+    "status": "pending",
+    "style": "tall-tale",
+    "facts": "Victor Lustig posed as a government official and convinced scrap metal dealers the Eiffel Tower was too expensive to maintain and being demolished for scrap."
+  },
+  {
+    "id": "pudding-guy",
+    "title": "The Man Who Bought 12,000 Cups Of Pudding For Free Flights",
+    "hook": "In 1999, this civil engineer bought twelve thousand cups of pudding, and flew for free for the rest of his life.",
+    "status": "pending",
+    "style": "tall-tale",
+    "facts": "David Phillips found a loophole in a Healthy Choice promo offering 1,000 frequent flyer miles for every 10 barcodes, earning 1.25 million miles on chocolate pudding."
+  },
+  {
+    "id": "atm-glitch",
+    "title": "The Bartender Who Discovered An Infinite Money Glitch",
+    "hook": "At 1:00 AM, this bartender found a glitch in an ATM that gave him infinite cash. He spent one point six million dollars before getting caught.",
+    "status": "pending",
+    "style": "tall-tale",
+    "facts": "In 2011, Dan Saunders discovered an Australian bank ATM network went offline for maintenance at night, allowing unlimited overdraft transfers without balance checks."
+  },
+  {
+    "id": "copyright-silence",
+    "title": "The Musician Who Copyrighted Silence",
+    "hook": "This musician put one minute of complete silence on his album, and got sued for copyright infringement.",
+    "status": "pending",
+    "style": "tall-tale",
+    "facts": "Mike Batt put a silent track on his Planets album and John Cage's publishers sued him claiming he copied Cage's silent composition 4'33; Batt settled out of court."
+  },
+  {
+    "id": "fedex-paper",
+    "title": "The College Term Paper That Became A $40 Billion Company",
+    "hook": "This college student turned in a term paper explaining how to deliver packages overnight. His professor gave him a C.",
+    "status": "pending",
+    "style": "tall-tale",
+    "facts": "Fred Smith wrote an economics paper at Yale proposing an overnight express delivery hub-and-spoke system. He got an average grade, then used his idea to found FedEx."
+  },
+  {
+    "id": "cat-mayor",
+    "title": "The Town That Elected A Cat As Mayor For 20 Years",
+    "hook": "In 1997, the citizens of this town hated all the politicians running for mayor, so they voted for a cat.",
+    "status": "pending",
+    "style": "tall-tale",
+    "facts": "Stubbs the cat was elected honorary mayor of Talkeetna, Alaska as a write-in candidate in 1997 and served for 20 years until his death in 2017."
+  }
+]

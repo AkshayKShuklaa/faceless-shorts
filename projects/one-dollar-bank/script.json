@@ -1,0 +1,69 @@
+{
+  "title": "The Man Who Bought A Bank For $1",
+  "voice": "am_michael",
+  "speed": 1.08,
+  "lead": 0.3,
+  "outro": 1.0,
+  "gap": 0.18,
+  "music": "bounce",
+  "sources": [
+    "The Guardian, 'The Chicago artist who bought a bank for $1' (in 2012 Theaster Gates bought the 1923 Stony Island Trust & Savings Bank from the City of Chicago for $1.00)",
+    "Architectural Digest, 'How Theaster Gates Transformed an Abandoned Bank into a Cultural Hub' (the 17,000-sq-ft building had a collapsed roof and flooded basement; banks denied rehabilitation loans; Gates created 'bank bonds' from salvaged marble slabs and sold them for $5,000 each at Art Basel to fund the renovation)",
+    "The New York Times, 'Theaster Gates and the Stony Island Arts Bank' (reopened in October 2015 as a world-renowned arts center, library, and community archive)"
+  ],
+  "lines": [
+    {
+      "text": "In 2012, this man bought a massive bank for one dollar,",
+      "caps": "In 2012, | this man | bought | a massive bank | for one dollar,"
+    },
+    {
+      "text": "and the city thought they ripped him off.",
+      "caps": "and the city | thought | they ripped | him off."
+    },
+    {
+      "text": "See, the old Chicago bank was a decaying ruin,",
+      "caps": "See, | the old | Chicago bank | was a decaying ruin,"
+    },
+    {
+      "text": "with a collapsed ceiling and flooded vaults.",
+      "caps": "with a | collapsed ceiling | and flooded vaults."
+    },
+    {
+      "text": "The city was going to demolish it,",
+      "caps": "The city | was going | to demolish it,"
+    },
+    {
+      "text": "so when Theaster Gates offered a single dollar, they handed him the keys.",
+      "caps": "so when | Theaster Gates | offered a dollar, | they handed him | the keys."
+    },
+    {
+      "text": "Then every bank in town refused him a loan.",
+      "caps": "Then every | bank in town | refused him | a loan."
+    },
+    {
+      "text": "So he carved the bank's salvaged marble into mini art pieces,",
+      "caps": "So he carved | the bank's | salvaged marble | into mini | art pieces,"
+    },
+    {
+      "text": "and sold them for five thousand dollars each.",
+      "caps": "and sold them | for five thousand | dollars each."
+    },
+    {
+      "text": "That raised millions to rebuild the whole place",
+      "caps": "That raised millions | to rebuild | the whole place"
+    },
+    {
+      "text": "into a world-famous cultural landmark.",
+      "caps": "into a | world-famous | cultural landmark."
+    },
+    {
+      "text": "Meaning he bought a bank for a buck,",
+      "caps": "Meaning | he bought | a bank | for a buck,"
+    },
+    {
+      "text": "and made the bank pay for itself.",
+      "gap": 0.35,
+      "caps": "and made | the bank | pay for itself."
+    }
+  ]
+}
