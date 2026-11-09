@@ -16,8 +16,8 @@ TEMPLATE_DIR = ROOT / "styles" / "tall-tale" / "example"
 
 
 def call_gemini(api_key: str, prompt: str) -> dict:
-    """Calls Gemini with JSON response mode, trying gemini-3.8-flash first then falling back."""
-    models_to_try = ["gemini-3.8-flash", "gemini-2.5-flash", "gemini-1.5-flash"]
+    """Calls Gemini with JSON response mode."""
+    models_to_try = ["gemini-3.8-flash"]
     last_err = None
 
     payload = {
@@ -43,21 +43,22 @@ def call_gemini(api_key: str, prompt: str) -> dict:
             headers={"Content-Type": "application/json"}
         )
         try:
-            with urllib.request.urlopen(req, timeout=45) as resp:
+            print(f"[AI Generator] Calling {model} (waiting for AI story)...")
+            with urllib.request.urlopen(req, timeout=120) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
                 candidate = data["candidates"][0]["content"]["parts"][0]["text"]
                 return json.loads(candidate)
         except urllib.error.HTTPError as e:
             err_body = e.read().decode("utf-8")
             last_err = f"{model} returned {e.code}: {err_body}"
-            print(f"[AI Generator] {model} failed: {e.code}, trying next...", file=sys.stderr)
+            print(f"[AI Generator] {model} failed: {e.code}: {err_body}", file=sys.stderr)
             continue
         except Exception as e:
             last_err = str(e)
-            print(f"[AI Generator] {model} error: {e}, trying next...", file=sys.stderr)
+            print(f"[AI Generator] {model} error: {e}", file=sys.stderr)
             continue
 
-    raise RuntimeError(f"All Gemini models failed. Last error: {last_err}")
+    raise RuntimeError(f"Gemini generation failed: {last_err}")
 
 
 def build_shots_code(story: dict) -> str:
