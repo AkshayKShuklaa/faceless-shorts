@@ -13,10 +13,10 @@ const OP = (window.OP = { ready: false });
 
 function draw(t) {
   t = clamp(t, 0, T.dur - 1e-4);
-  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.letterSpacing = '0px';
+  ctx.setTransform(RES, 0, 0, RES, 0, 0); ctx.globalAlpha = 1; ctx.letterSpacing = '0px';
   const S = OP._shots; let i = S.length - 1; while (i > 0 && S[i].at > t) i--;
   const sh = S[i], end = i < S.length - 1 ? S[i + 1].at : T.dur, d = end - sh.at, lt = t - sh.at;
-  const blit = () => ctx.drawImage(GL, 0, 0, W, H);
+  const blit = () => { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(GL, 0, 0, GL.width, GL.height); ctx.setTransform(RES, 0, 0, RES, 0, 0); };
   ctx.save(); sh.draw(lt, d, t, blit); ctx.restore();
   ctx.globalAlpha = 1; ctx.letterSpacing = '0px';
   const fade = Math.min(clamp(t / 0.25), clamp((T.dur - t) / 0.4));
@@ -30,7 +30,7 @@ function draw(t) {
     const script = await (await fetch('script.json', { cache: 'no-store' })).json();
     await loadTiming();
     buildCaptions(script);
-    GL.width = Math.round(1080 * RES); GL.height = Math.round(1920 * RES);
+    cv.width = GL.width = Math.round(1080 * RES); cv.height = GL.height = Math.round(1920 * RES);
     const E = makeEngine(GL, { w: GL.width, h: GL.height, samples: AA });
     const { shots, cues } = buildShots(E);
     shots.sort((a, b) => a.at - b.at);
