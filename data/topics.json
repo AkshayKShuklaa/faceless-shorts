@@ -28,9 +28,11 @@
     "id": "atm-glitch",
     "title": "The Bartender Who Discovered An Infinite Money Glitch",
     "hook": "At 1:00 AM, this bartender found a glitch in an ATM that gave him infinite cash. He spent one point six million dollars before getting caught.",
-    "status": "pending",
+    "status": "posted",
     "style": "tall-tale",
-    "facts": "In 2011, Dan Saunders discovered an Australian bank ATM network went offline for maintenance at night, allowing unlimited overdraft transfers without balance checks."
+    "facts": "In 2011, Dan Saunders discovered an Australian bank ATM network went offline for maintenance at night, allowing unlimited overdraft transfers without balance checks.",
+    "youtube_id": "eh30JWW48bI",
+    "youtube_url": "https://www.youtube.com/watch?v=eh30JWW48bI"
   },
   {
     "id": "copyright-silence",
