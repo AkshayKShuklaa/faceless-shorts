@@ -85,4 +85,5 @@ jobs:
           git config --local user.name "GitHub Action Bot"
           git add data/topics.json projects/
           git commit -m "Update daily topics queue and generated projects [skip ci]" || echo "No changes to commit"
-          git push
+          git pull --rebase origin main || true
+          git push origin main
