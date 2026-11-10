@@ -1,0 +1,24 @@
+{
+  "title": "The Man Who Sold The Eiffel Tower (Twice!)",
+  "voice": "am_michael",
+  "speed": 1.08,
+  "lead": 0.3,
+  "outro": 1.2,
+  "gap": 0.18,
+  "music": "bounce",
+  "lines": [
+    { "text": "In 1925, this con artist sold the Eiffel Tower for millions in cash.", "caps": "In 1925, | this con artist | sold the Eiffel Tower | for millions" },
+    { "text": "And then he did it a second time.", "caps": "And then | he did it | a second time." },
+    { "text": "His name was Victor Lustig, a master swindler living in Paris.", "caps": "His name | was Victor Lustig, | a master swindler | in Paris." },
+    { "text": "The Eiffel Tower was rusting, and the city complained about maintenance.", "caps": "The Eiffel Tower | was rusting, | and the city | complained." },
+    { "text": "So Victor forged official government letters and booked a luxury hotel suite.", "caps": "So Victor | forged government letters | and booked a luxury suite." },
+    { "text": "He invited the biggest scrap metal dealers in France to a secret meeting.", "caps": "He invited | scrap metal dealers | to a secret meeting." },
+    { "text": "He told them the government was secretly demolishing the tower.", "caps": "He told them | the government | was secretly demolishing | the tower." },
+    { "text": "And the scrap metal contract went to the highest confidential bidder.", "caps": "And the contract | went to | the highest | secret bidder." },
+    { "text": "One dealer fell for it hook, line, and sinker.", "caps": "One dealer | fell for it | hook, line, | and sinker." },
+    { "text": "He handed Victor seventy thousand dollars in cash, plus a secret bribe.", "caps": "He handed Victor | $70,000 in cash, | plus a bribe." },
+    { "text": "Victor stuffed the suitcase and hopped on the next train out of France.", "caps": "Victor stuffed | the suitcase | and hopped on a train | out of France." },
+    { "text": "The buyer was so humiliated he never even reported it to the police.", "caps": "The buyer | was so humiliated | he never even called | the police." },
+    { "text": "So one month later, Victor came back to Paris... and sold the tower again.", "caps": "So one month later, | Victor came back... | and sold the tower | again." }
+  ]
+}

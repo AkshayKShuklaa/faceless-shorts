@@ -64,7 +64,7 @@ jobs:
           PYTHONUNBUFFERED: "1"
           SOFTWARE_GL: "1"
           FPS: "30"
-          QS: "&res=0.75&aa=0&shadow=512"
+          QS: "&fast=1&shadow=512"
           TOPIC_ID: ${{ github.event.inputs.topic_id }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
