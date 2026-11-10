@@ -19,9 +19,9 @@ permissions:
   contents: write
 
 jobs:
-  generate_and_upload:
+  generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 100
+    timeout-minutes: 60
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
@@ -52,7 +52,7 @@ jobs:
       - name: Install Python Dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install numpy scipy kokoro-onnx faster-whisper google-api-python-client google-auth-oauthlib google-auth-httplib2
+          pip install numpy scipy kokoro-onnx faster-whisper
 
       - name: Download Audio Models (if not cached)
         run: |
@@ -69,6 +69,37 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           xvfb-run -a python -u scripts/run_daily.py
+
+      - name: Save Rendered Video Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendered-short
+          path: |
+            data/current_job.json
+            daily_projects/**/renders/*.mp4
+          retention-days: 3
+
+  upload:
+    needs: generate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Google API Dependencies
+        run: |
+          pip install google-api-python-client google-auth-oauthlib google-auth-httplib2
+
+      - name: Download Rendered Video Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: rendered-short
 
       - name: Upload to YouTube
         env:
