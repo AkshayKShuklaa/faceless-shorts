@@ -5,6 +5,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.request
 import urllib.error
 from pathlib import Path
@@ -60,50 +61,71 @@ def _post_gemini(api_key: str, model: str, payload: dict) -> dict:
 
 
 def call_gemini(api_key: str, prompt: str) -> dict:
-    """Calls Gemini with JSON response mode and model-appropriate thinkingConfig."""
+    """Calls Gemini with JSON response mode, retries on 503/429, and model fallbacks."""
     models_to_try = [
         ("gemini-3.8-flash", {"thinkingLevel": "LOW"}),
+        ("gemini-3.6-flash", {"thinkingLevel": "LOW"}),
+        ("gemini-3.5-flash-lite", {"thinkingLevel": "LOW"}),
         ("gemini-3-flash-preview", {"thinkingLevel": "LOW"}),
-        ("gemini-2.5-flash", {"thinkingBudget": 0}),
     ]
+    retry_delays = [0, 10, 20, 30]
     last_err = None
 
-    for model, thinking_cfg in models_to_try:
-        gen_cfg = {
-            "temperature": 0.7,
-            "responseMimeType": "application/json",
-            "thinkingConfig": thinking_cfg,
-        }
-        payload = {
-            "contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": gen_cfg,
-        }
-        try:
-            return _post_gemini(api_key, model, payload)
-        except urllib.error.HTTPError as e:
-            err_body = e.read().decode("utf-8", errors="replace")
-            last_err = f"{model} returned {e.code}: {err_body}"
-            print(f"[AI Generator] {model} failed: {e.code}: {err_body}", file=sys.stderr)
-            # If thinkingConfig caused a 400 validation error, retry this model without thinkingConfig
-            if e.code == 400 and "thinking" in err_body.lower():
-                try:
-                    fallback_payload = {
-                        "contents": [{"parts": [{"text": prompt}]}],
-                        "generationConfig": {
-                            "temperature": 0.7,
-                            "responseMimeType": "application/json",
-                        },
-                    }
-                    print(f"[AI Generator] Retrying {model} without thinkingConfig...")
-                    return _post_gemini(api_key, model, fallback_payload)
-                except Exception as retry_err:
-                    last_err = f"{model} retry error: {retry_err}"
-                    print(f"[AI Generator] {model} retry failed: {retry_err}", file=sys.stderr)
-            continue
-        except Exception as e:
-            last_err = f"{model} error: {e}"
-            print(f"[AI Generator] {model} error: {e}", file=sys.stderr)
-            continue
+    for attempt, delay in enumerate(retry_delays, 1):
+        if delay:
+            print(f"[AI Generator] Temporary Gemini demand spike; retrying in {delay}s (attempt {attempt}/{len(retry_delays)})...")
+            time.sleep(delay)
+
+        saw_transient = False
+        for model, thinking_cfg in models_to_try:
+            gen_cfg = {
+                "temperature": 0.7,
+                "responseMimeType": "application/json",
+                "thinkingConfig": thinking_cfg,
+            }
+            payload = {
+                "contents": [{"parts": [{"text": prompt}]}],
+                "generationConfig": gen_cfg,
+            }
+            try:
+                return _post_gemini(api_key, model, payload)
+            except urllib.error.HTTPError as e:
+                err_body = e.read().decode("utf-8", errors="replace")
+                last_err = f"{model} returned {e.code}: {err_body}"
+                print(f"[AI Generator] {model} failed: {e.code}: {err_body}", file=sys.stderr)
+                if e.code in (429, 500, 502, 503, 504):
+                    saw_transient = True
+                # If thinkingConfig caused a 400 validation error, retry this model without thinkingConfig
+                if e.code == 400 and "thinking" in err_body.lower():
+                    try:
+                        fallback_payload = {
+                            "contents": [{"parts": [{"text": prompt}]}],
+                            "generationConfig": {
+                                "temperature": 0.7,
+                                "responseMimeType": "application/json",
+                            },
+                        }
+                        print(f"[AI Generator] Retrying {model} without thinkingConfig...")
+                        return _post_gemini(api_key, model, fallback_payload)
+                    except urllib.error.HTTPError as retry_http:
+                        retry_body = retry_http.read().decode("utf-8", errors="replace")
+                        last_err = f"{model} retry {retry_http.code}: {retry_body}"
+                        print(f"[AI Generator] {model} retry failed: {retry_http.code}: {retry_body}", file=sys.stderr)
+                        if retry_http.code in (429, 500, 502, 503, 504):
+                            saw_transient = True
+                    except Exception as retry_err:
+                        last_err = f"{model} retry error: {retry_err}"
+                        print(f"[AI Generator] {model} retry failed: {retry_err}", file=sys.stderr)
+                        saw_transient = True
+                continue
+            except Exception as e:
+                last_err = f"{model} error: {e}"
+                print(f"[AI Generator] {model} error: {e}", file=sys.stderr)
+                saw_transient = True
+                continue
+
+        if not saw_transient:
+            break
 
     raise RuntimeError(f"Gemini generation failed: {last_err}")
 
