@@ -48,9 +48,11 @@
     "id": "fedex-paper",
     "title": "The College Term Paper That Became A $40 Billion Company",
     "hook": "This college student turned in a term paper explaining how to deliver packages overnight. His professor gave him a C.",
-    "status": "pending",
+    "status": "posted",
     "style": "tall-tale",
-    "facts": "Fred Smith wrote an economics paper at Yale proposing an overnight express delivery hub-and-spoke system. He got an average grade, then used his idea to found FedEx."
+    "facts": "Fred Smith wrote an economics paper at Yale proposing an overnight express delivery hub-and-spoke system. He got an average grade, then used his idea to found FedEx.",
+    "youtube_id": "OFrFIadk2Vo",
+    "youtube_url": "https://www.youtube.com/watch?v=OFrFIadk2Vo"
   },
   {
     "id": "cat-mayor",
