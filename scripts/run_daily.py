@@ -17,28 +17,35 @@ def main():
         print(f"Error: {TOPICS_FILE} not found.", file=sys.stderr)
         sys.exit(1)
 
-    # Check if Gemini AI story generation is enabled
-    if os.environ.get("GEMINI_API_KEY"):
-        try:
-            print("\n[Daily Runner] Checking AI story generation...")
-            subprocess.run([sys.executable, str(ROOT / "scripts" / "generate_story.py")], check=True)
-        except Exception as e:
-            print(f"Warning: Story generator error: {e}", file=sys.stderr)
-
     topics = json.loads(TOPICS_FILE.read_text(encoding="utf-8"))
     target_id = os.environ.get("TOPIC_ID", "").strip()
 
-    chosen = None
-    if target_id:
-        for t in topics:
-            if t.get("id") == target_id:
-                chosen = t
-                break
-    if not chosen:
-        for t in topics:
+    def pick_topic(topic_list):
+        if target_id:
+            for t in topic_list:
+                if t.get("id") == target_id:
+                    return t
+        for t in topic_list:
             if t.get("status") == "pending":
-                chosen = t
-                break
+                return t
+        return None
+
+    chosen = pick_topic(topics)
+
+    # Ensure the chosen topic (or low queue) has AI-generated project files
+    needs_generation = (not chosen) or not (ROOT / "projects" / chosen["id"] / "script.json").exists()
+    if needs_generation:
+        if not os.environ.get("GEMINI_API_KEY", "").strip():
+            print(
+                f"Error: GEMINI_API_KEY is missing and no custom project exists for '{chosen['id'] if chosen else 'new topic'}'. "
+                "Aborting instead of falling back to the demo video.",
+                file=sys.stderr,
+            )
+            sys.exit(1)
+        print("\n[Daily Runner] Generating AI story and 3D scenes...")
+        subprocess.run([sys.executable, str(ROOT / "scripts" / "generate_story.py")], check=True)
+        topics = json.loads(TOPICS_FILE.read_text(encoding="utf-8"))
+        chosen = pick_topic(topics)
 
     if not chosen:
         print("No pending topics found in data/topics.json! All caught up.", file=sys.stderr)
@@ -46,6 +53,15 @@ def main():
 
     topic_id = chosen["id"]
     style = chosen.get("style", "tall-tale")
+    custom_project = ROOT / "projects" / topic_id
+    if not (custom_project / "script.json").exists() or not (custom_project / "src" / "shots.js").exists():
+        print(
+            f"Error: Generated project files missing for '{topic_id}' at {custom_project}. "
+            "Aborting instead of falling back to the example template video.",
+            file=sys.stderr,
+        )
+        sys.exit(1)
+
     print(f"\n=======================================================")
     print(f"Daily Runner: Selected Topic '{chosen['title']}' ({topic_id})")
     print(f"=======================================================\n")
@@ -69,15 +85,11 @@ def main():
     (project_dir / "renders").mkdir(exist_ok=True)
     (project_dir / "review").mkdir(exist_ok=True)
 
-    # Check if a custom project was provided for this topic
-    custom_project = ROOT / "projects" / topic_id
-    if custom_project.exists():
-        custom_script = custom_project / "script.json"
-        if custom_script.exists():
-            shutil.copyfile(custom_script, project_dir / "script.json")
-        custom_src = custom_project / "src"
-        if custom_src.exists():
-            shutil.copytree(custom_src, project_dir / "src", dirs_exist_ok=True)
+    # Copy topic-specific script and scenes (guaranteed to exist)
+    shutil.copyfile(custom_project / "script.json", project_dir / "script.json")
+    custom_src = custom_project / "src"
+    if custom_src.exists():
+        shutil.copytree(custom_src, project_dir / "src", dirs_exist_ok=True)
 
     # Run Voice + Words
     py_bin = sys.executable

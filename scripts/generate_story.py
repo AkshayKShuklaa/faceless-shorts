@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""AI Story & Scene Generator for Tall Tale 3D shorts using Google Gemini 2.0 Flash."""
+"""AI Story & Scene Generator for Tall Tale 3D shorts using Google Gemini."""
 
 import json
 import os
@@ -14,108 +14,202 @@ TOPICS_FILE = ROOT / "data" / "topics.json"
 PROJECTS_DIR = ROOT / "projects"
 TEMPLATE_DIR = ROOT / "styles" / "tall-tale" / "example"
 
+VALID_MOODS = {
+    "neutral", "smug", "happy", "laugh", "shock",
+    "worried", "angry", "sad", "sly", "proud", "tired", "dizzy",
+}
+VALID_HATS = {
+    "none", "cap", "bowler", "boater", "beanie",
+    "visor", "tophat", "bun", "flower", "bow", "mailcap",
+}
+VALID_CUES = {
+    "ding", "chirp", "chug", "stamp", "inhale", "heartbeat",
+    "whoosh", "slide", "pop", "plop", "gulp", "boing",
+    "bubbles", "sizzle", "sparkle", "thud", "slam", "tock",
+    "zip", "alarm",
+}
+CUE_ALIASES = {"cash": "ding", "coin": "ding", "money": "ding"}
+
+
+def _parse_json_response(text: str):
+    """Strips optional markdown code fences and parses JSON."""
+    cleaned = text.strip()
+    if cleaned.startswith("```"):
+        cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned)
+        cleaned = re.sub(r"\s*```$", "", cleaned)
+    parsed = json.loads(cleaned)
+    if isinstance(parsed, list) and len(parsed) > 0 and isinstance(parsed[0], dict):
+        return parsed[0]
+    if not isinstance(parsed, dict):
+        raise ValueError(f"Expected JSON object from Gemini, got {type(parsed).__name__}")
+    return parsed
+
+
+def _post_gemini(api_key: str, model: str, payload: dict) -> dict:
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+    )
+    print(f"[AI Generator] Calling {model} (waiting for AI story)...")
+    with urllib.request.urlopen(req, timeout=120) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+        candidate = data["candidates"][0]["content"]["parts"][0]["text"]
+        return _parse_json_response(candidate)
+
 
 def call_gemini(api_key: str, prompt: str) -> dict:
-    """Calls Gemini with JSON response mode."""
-    models_to_try = ["gemini-3.8-flash"]
+    """Calls Gemini with JSON response mode and model-appropriate thinkingConfig."""
+    models_to_try = [
+        ("gemini-3.8-flash", {"thinkingLevel": "LOW"}),
+        ("gemini-3-flash-preview", {"thinkingLevel": "LOW"}),
+        ("gemini-2.5-flash", {"thinkingBudget": 0}),
+    ]
     last_err = None
 
-    payload = {
-        "contents": [
-            {
-                "parts": [
-                    {"text": prompt}
-                ]
-            }
-        ],
-        "generationConfig": {
+    for model, thinking_cfg in models_to_try:
+        gen_cfg = {
             "temperature": 0.7,
             "responseMimeType": "application/json",
-            "thinkingConfig": {
-                "thinkingBudget": 0
-            }
+            "thinkingConfig": thinking_cfg,
         }
-    }
-    data_bytes = json.dumps(payload).encode("utf-8")
-
-    for model in models_to_try:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
-        req = urllib.request.Request(
-            url,
-            data=data_bytes,
-            headers={"Content-Type": "application/json"}
-        )
+        payload = {
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": gen_cfg,
+        }
         try:
-            print(f"[AI Generator] Calling {model} (waiting for AI story)...")
-            with urllib.request.urlopen(req, timeout=120) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-                candidate = data["candidates"][0]["content"]["parts"][0]["text"]
-                return json.loads(candidate)
+            return _post_gemini(api_key, model, payload)
         except urllib.error.HTTPError as e:
-            err_body = e.read().decode("utf-8")
+            err_body = e.read().decode("utf-8", errors="replace")
             last_err = f"{model} returned {e.code}: {err_body}"
             print(f"[AI Generator] {model} failed: {e.code}: {err_body}", file=sys.stderr)
+            # If thinkingConfig caused a 400 validation error, retry this model without thinkingConfig
+            if e.code == 400 and "thinking" in err_body.lower():
+                try:
+                    fallback_payload = {
+                        "contents": [{"parts": [{"text": prompt}]}],
+                        "generationConfig": {
+                            "temperature": 0.7,
+                            "responseMimeType": "application/json",
+                        },
+                    }
+                    print(f"[AI Generator] Retrying {model} without thinkingConfig...")
+                    return _post_gemini(api_key, model, fallback_payload)
+                except Exception as retry_err:
+                    last_err = f"{model} retry error: {retry_err}"
+                    print(f"[AI Generator] {model} retry failed: {retry_err}", file=sys.stderr)
             continue
         except Exception as e:
-            last_err = str(e)
+            last_err = f"{model} error: {e}"
             print(f"[AI Generator] {model} error: {e}", file=sys.stderr)
             continue
 
     raise RuntimeError(f"Gemini generation failed: {last_err}")
 
 
+def _sanitize_look(look: dict, default_look: dict) -> dict:
+    cleaned = dict(default_look)
+    if isinstance(look, dict):
+        if isinstance(look.get("body"), str):
+            cleaned["body"] = look["body"]
+        if look.get("hat") in VALID_HATS:
+            cleaned["hat"] = look["hat"]
+        if isinstance(look.get("hatCol"), str):
+            cleaned["hatCol"] = look["hatCol"]
+        if isinstance(look.get("extra"), list):
+            cleaned["extra"] = [str(x) for x in look["extra"][:2]]
+    return cleaned
+
+
 def build_shots_code(story: dict) -> str:
     """Builds a complete, syntax-clean Three.js shots.js file for the story."""
-    title = story.get("title", "Tall Tale Short")
+    title = str(story.get("title", "Tall Tale Short")).replace("\n", " ")
     lines = story.get("lines", [])
-    hero = story.get("hero", {"name": "hero", "look": {"body": "#3A5F7A", "hat": "beanie", "hatCol": "#D97736"}})
-    antagonist = story.get("antagonist", {"name": "boss", "look": {"body": "#4A4560", "hat": "tophat", "hatCol": "#2A2638"}})
-    extra = story.get("extra", {"name": "clerk", "look": {"body": "#50756C", "hat": "visor", "hatCol": "#2F8F5B"}})
+    hero = story.get("hero", {})
+    antagonist = story.get("antagonist", {})
+    extra = story.get("extra", {})
 
     shots_entries = []
-    cues_entries = []
 
     for i, line in enumerate(lines):
         shot_id = f"S{i+1:02d}"
-        action = line.get("action", "talk")
-        setting = line.get("set", "street")
-        mood = line.get("mood", "happy")
-        note = line.get("text", "")[:40].replace("'", "\\'")
-        cue_sound = line.get("cue", "whoosh")
+        action = str(line.get("action", "talk")).lower()
+        setting = str(line.get("set", "street")).lower()
+        who = str(line.get("who", "both" if i % 3 == 1 else "hero")).lower()
+        if who not in {"hero", "antag", "extra", "both"}:
+            who = "hero"
 
-        # Select camera movement & scene setup per shot
-        if setting == "interior" or setting == "office" or setting == "bank":
+        mood = str(line.get("mood", "happy")).lower()
+        if mood not in VALID_MOODS:
+            mood = "happy"
+
+        note_json = json.dumps(str(line.get("text", ""))[:40])
+        raw_cue = str(line.get("cue", "whoosh")).lower()
+        cue_sound = CUE_ALIASES.get(raw_cue, raw_cue)
+        if cue_sound not in VALID_CUES:
+            cue_sound = "whoosh"
+
+        is_talk = 1 if action in {"talk", "speak", "argue"} else 0
+        walk_expr = "legs: 'walk', phase: t * 3," if action == "walk" else ""
+        sweat_expr = "sweat: 1," if mood in {"shock", "worried"} else ""
+        arm_l = "[45, 30]" if mood in {"shock", "laugh"} else "[20, 10]"
+        arm_r = "[45, 30]" if mood in {"shock", "laugh"} else "[35, -20]"
+
+        if setting in {"interior", "office", "bank", "room", "hotel"}:
             scene_ref = "IN.scene"
             people_ref = "inPeople"
-            cam_from = f"V3({0.2 + (i % 3) * 0.4:.2f}, 1.9, {1.8 - (i % 2) * 0.5:.2f})"
-            cam_to = f"V3({-0.1 - (i % 2) * 0.3:.2f}, 1.85, {1.0 - (i % 2) * 0.3:.2f})"
-            cam_at = "V3(0, 1.25, -2.4)"
+            cam_from = f"V3({0.2 + (i % 3) * 0.35:.2f}, 1.85, {1.7 - (i % 2) * 0.4:.2f})"
+            cam_to = f"V3({-0.1 - (i % 2) * 0.25:.2f}, 1.75, {0.95 - (i % 2) * 0.25:.2f})"
+            cam_at = "V3(0, 1.15, -2.4)"
             look_style = "LOOKS.room"
-        elif setting == "meadow" or setting == "outdoor":
+            vis_setup = (
+                f"inHero.group.visible = {'true' if who in {'hero', 'both'} else 'false'}; "
+                f"inAntag.group.visible = {'true' if who in {'antag', 'both'} else 'false'}; "
+                f"inClerk.group.visible = {'true' if who == 'extra' else 'false'};\n"
+                f"      inHero.at({'-0.45' if who == 'both' else '0'}, 0, -2.4); "
+                f"inAntag.at({'0.45' if who == 'both' else '0'}, 0, -2.4); "
+                f"inClerk.at(0, 0, -2.4);\n"
+                f"      inHero.set({{ mood: '{mood}', talk: talk(t, {is_talk}), blink: blink(t), {walk_expr} {sweat_expr} armL: {arm_l}, armR: {arm_r} }});\n"
+                f"      inAntag.set({{ mood: '{'worried' if who == 'both' else mood}', talk: talk(t, {1 if who == 'antag' else 0}), blink: blink(t, 1.1) }});\n"
+                f"      inClerk.set({{ mood: '{mood}', talk: talk(t, {1 if who == 'extra' else 0}), blink: blink(t, 0.5) }});"
+            )
+        elif setting in {"meadow", "outdoor", "countryside", "field", "park"}:
             scene_ref = "MD.scene"
             people_ref = "mdPeople"
-            cam_from = f"V3({-0.8 + (i % 2) * 0.6:.2f}, 1.7, 4.5)"
-            cam_to = f"V3({0.2 - (i % 2) * 0.4:.2f}, 1.5, 3.2)"
+            cam_from = f"V3({-0.6 + (i % 2) * 0.5:.2f}, 1.7, 4.2)"
+            cam_to = f"V3({0.2 - (i % 2) * 0.4:.2f}, 1.55, 3.0)"
             cam_at = "V3(0, 1.15, -1.0)"
             look_style = "LOOKS.field"
-        else: # street
+            vis_setup = (
+                f"mdHero.group.visible = {'true' if who != 'antag' else 'false'}; "
+                f"mdAntag.group.visible = {'true' if who in {'antag', 'both'} else 'false'};\n"
+                f"      mdHero.at({'-0.45' if who == 'both' else '0'}, 0, -1.0); "
+                f"mdAntag.at({'0.45' if who == 'both' else '0'}, 0, -1.0);\n"
+                f"      mdHero.set({{ mood: '{mood}', talk: talk(t, {is_talk}), blink: blink(t), {walk_expr} {sweat_expr} armL: {arm_l}, armR: {arm_r} }});\n"
+                f"      mdAntag.set({{ mood: '{'shock' if who == 'both' else mood}', talk: talk(t, {1 if who == 'antag' else 0}), blink: blink(t, 1.3) }});"
+            )
+        else:
             scene_ref = "ST.scene"
             people_ref = "streetPeople()"
-            cam_from = f"V3({-1.5 + (i % 3) * 0.5:.2f}, {2.4 - (i % 2) * 0.5:.2f}, z - 6.0)"
-            cam_to = f"V3({-1.8 - (i % 2) * 0.4:.2f}, 1.7, z - 5.5)"
-            cam_at = "V3(-4.8, 1.2, z - 1.5)"
+            cam_from = f"V3({-1.5 + (i % 3) * 0.4:.2f}, {2.3 - (i % 2) * 0.4:.2f}, z - 6.0)"
+            cam_to = f"V3({-1.9 - (i % 2) * 0.35:.2f}, 1.65, z - 5.2)"
+            cam_at = "V3(-4.8, 1.15, z - 1.5)"
             look_style = "LOOKS.street"
+            vis_setup = (
+                f"stHero.group.visible = {'true' if who != 'antag' else 'false'}; "
+                f"stAntag.group.visible = {'true' if who in {'antag', 'both'} else 'false'};\n"
+                f"      stHero.at(-4.65, 0.18, z - 1.5); "
+                f"stAntag.at({'-5.25' if who == 'both' else '-4.65'}, 0.18, z - {'1.9' if who == 'both' else '1.5'});\n"
+                f"      stHero.set({{ mood: '{mood}', talk: talk(t, {is_talk}), blink: blink(t), {walk_expr} {sweat_expr} armL: {arm_l}, armR: {arm_r} }});\n"
+                f"      stAntag.set({{ mood: '{'shock' if who == 'both' else mood}', talk: talk(t, {1 if who == 'antag' else 0}), blink: blink(t, 1.2) }});"
+            )
 
-        shot_code = f"""  // ── {i+1} · "{note}" ──
+        shot_code = f"""  // ── {i+1} ──
   {{ const st = cut({i});
-    add({{ id: '{shot_id}', at: st, note: '{note}', draw(lt, d, t, blit) {{
+    add({{ id: '{shot_id}', at: st, note: {note_json}, draw(lt, d, t, blit) {{
       const k = eio(clamp(lt / d)); const z = ST.buildings[0]?.z || 0;
-      stHero.at(-4.8, 0.18, z - 1.5);
-      stHero.set({{ mood: '{mood}', talk: talk(t, {1 if action == 'talk' else 0}), blink: blink(t), armL: [{30 if mood == 'shock' else 20}, 10] }});
-      inHero.at(0, 0, -2.4);
-      inHero.set({{ mood: '{mood}', talk: talk(t, {1 if action == 'talk' else 0}), blink: blink(t) }});
-      mdHero.at(0, 0, -1.0);
-      mdHero.set({{ mood: '{mood}', talk: talk(t, {1 if action == 'talk' else 0}), blink: blink(t) }});
+      {vis_setup}
       shoot({scene_ref}, {people_ref}, {cam_from}, {cam_to}, {cam_at}, null, k, {look_style});
       blit();
     }} }});
@@ -124,9 +218,9 @@ def build_shots_code(story: dict) -> str:
 
     shots_joined = "\n\n".join(shots_entries)
 
-    hero_look = json.dumps(hero.get("look", {"body": "#3A5F7A", "hat": "beanie", "hatCol": "#D97736"}))
-    antag_look = json.dumps(antagonist.get("look", {"body": "#4A4560", "hat": "tophat", "hatCol": "#2A2638"}))
-    extra_look = json.dumps(extra.get("look", {"body": "#50756C", "hat": "visor", "hatCol": "#2F8F5B"}))
+    hero_look = json.dumps(_sanitize_look(hero.get("look"), {"body": "#3A5F7A", "hat": "beanie", "hatCol": "#D97736"}))
+    antag_look = json.dumps(_sanitize_look(antagonist.get("look"), {"body": "#4A4560", "hat": "tophat", "hatCol": "#2A2638"}))
+    extra_look = json.dumps(_sanitize_look(extra.get("look"), {"body": "#50756C", "hat": "visor", "hatCol": "#2F8F5B"}))
 
     return f"""// {title} - Auto-Generated Tall Tale 3D shots
 import * as THREE from 'three';
@@ -217,7 +311,8 @@ GUIDELINES:
 8. "caps" field must break each line into 3-5 bold subtitle chunks separated by ' | '.
 9. Pick 3 characters (hero, antagonist, extra) with colorful outfits and hats ('beanie', 'tophat', 'bowler', 'visor', 'cap', 'boater').
 10. Set for each cut must be one of: "street", "interior", "meadow".
-11. Cue sound for each cut: one of "whoosh", "ding", "pop", "cash", "plop", "boing", "thud".
+11. Who is on camera for each cut ("who"): one of "hero", "antag", "extra", "both".
+12. Cue sound for each cut: one of "whoosh", "ding", "pop", "sparkle", "plop", "boing", "thud".
 
 Return a JSON object with this exact structure:
 {{
@@ -250,6 +345,7 @@ Return a JSON object with this exact structure:
       "text": "The spoken words for line 1",
       "caps": "The spoken | words | for line 1",
       "set": "street",
+      "who": "hero",
       "action": "walk",
       "mood": "smug",
       "cue": "whoosh"
@@ -258,6 +354,8 @@ Return a JSON object with this exact structure:
 }}"""
 
     story = call_gemini(api_key, prompt)
+    if not story.get("lines"):
+        raise RuntimeError(f"Gemini returned empty lines for '{topic_id}'")
 
     # Prepare project directory
     proj_dir = PROJECTS_DIR / topic_id
@@ -297,14 +395,24 @@ Return a JSON object with this exact structure:
 def main():
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
-        print("[AI Generator] GEMINI_API_KEY is not set. Skipping story generation.")
-        return
+        print("[AI Generator] Error: GEMINI_API_KEY is not set.", file=sys.stderr)
+        sys.exit(1)
 
     if not TOPICS_FILE.exists():
         print(f"[AI Generator] Error: {TOPICS_FILE} not found.", file=sys.stderr)
-        return
+        sys.exit(1)
 
     topics = json.loads(TOPICS_FILE.read_text(encoding="utf-8"))
+    target_id = os.environ.get("TOPIC_ID", "").strip()
+
+    # Prioritize explicit TOPIC_ID if provided and missing project files
+    if target_id:
+        for t in topics:
+            if t.get("id") == target_id:
+                p_script = PROJECTS_DIR / t["id"] / "script.json"
+                if not p_script.exists():
+                    generate_for_topic(t, api_key)
+                return
 
     # Check for pending topics that lack a project
     pending_needs_gen = None
