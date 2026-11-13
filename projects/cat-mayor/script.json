@@ -1,0 +1,63 @@
+{
+  "title": "The Town That Elected A Cat As Mayor For 20 Years",
+  "voice": "am_michael",
+  "speed": 1.08,
+  "lead": 0.3,
+  "outro": 1.2,
+  "gap": 0.18,
+  "music": "bounce",
+  "lines": [
+    {
+      "text": "This tiny town elected a literal cat as mayor for twenty whole years!",
+      "caps": "This tiny town | elected a cat | as mayor for | twenty whole years!"
+    },
+    {
+      "text": "And he actually won by a complete landslide!",
+      "caps": "And he actually | won by a | complete landslide!"
+    },
+    {
+      "text": "Back in nineteen ninety-seven, the voters of Talkeetna Alaska hated every politician.",
+      "caps": "Back in nineteen | ninety-seven, voters | hated every | politician."
+    },
+    {
+      "text": "The human candidates were slimy, corrupt, and useless.",
+      "caps": "The human candidates | were slimy, corrupt, | and useless."
+    },
+    {
+      "text": "So the townspeople staged a crazy write-in campaign.",
+      "caps": "So the townspeople | staged a crazy | write-in campaign."
+    },
+    {
+      "text": "They chose Stubbs, a newborn kitten found in a box.",
+      "caps": "They chose Stubbs, | a newborn kitten | found in | a box."
+    },
+    {
+      "text": "He won the election without speaking a single word!",
+      "caps": "He won the | election without speaking | a single word!"
+    },
+    {
+      "text": "His main office was set up inside the local general store.",
+      "caps": "His main office | was set up | inside the local | general store."
+    },
+    {
+      "text": "Every single afternoon, Mayor Stubbs drank water laced with catnip from a wine glass.",
+      "caps": "Every single afternoon, | Mayor Stubbs drank | catnip water from | a wine glass."
+    },
+    {
+      "text": "Thousands of tourists flocked from around the world just to meet him.",
+      "caps": "Thousands of tourists | flocked from around | the world just | to meet him."
+    },
+    {
+      "text": "He survived an assassination attempt by a rival neighborhood dog!",
+      "caps": "He survived an | assassination attempt by | a rival | neighborhood dog!"
+    },
+    {
+      "text": "Stubbs ruled peacefully until passing away in twenty seventeen.",
+      "caps": "Stubbs ruled peacefully | until passing away | in twenty | seventeen."
+    },
+    {
+      "text": "Proof that even a lazy cat makes a better politician than most humans!",
+      "caps": "Proof that even | a lazy cat | makes a better | politician!"
+    }
+  ]
+}
