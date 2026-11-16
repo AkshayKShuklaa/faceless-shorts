@@ -1,0 +1,63 @@
+{
+  "title": "The Student Who Sued Pepsi For A $33 Million Fighter Jet",
+  "voice": "am_michael",
+  "speed": 1.08,
+  "lead": 0.3,
+  "outro": 1.2,
+  "gap": 0.18,
+  "music": "bounce",
+  "lines": [
+    {
+      "text": "Can seven hundred thousand dollars buy a real thirty-three million dollar military jet?",
+      "caps": "Can seven hundred | thousand dollars buy | a real military | thirty-three million jet?"
+    },
+    {
+      "text": "In nineteen ninety-six, a twenty-one year old student said yes!",
+      "caps": "In nineteen ninety-six, | a twenty-one year old | student said yes!"
+    },
+    {
+      "text": "A famous soda commercial offered a military Harrier Jet for seven million points.",
+      "caps": "A famous soda | commercial offered | a military Harrier Jet | for seven million points."
+    },
+    {
+      "text": "Everyone thought it was just a funny joke.",
+      "caps": "Everyone thought | it was just | a funny joke."
+    },
+    {
+      "text": "Except John spotted tiny fine print in the rules.",
+      "caps": "Except John spotted | tiny fine print | in the rules."
+    },
+    {
+      "text": "Extra points could be bought directly for ten cents each!",
+      "caps": "Extra points could | be bought directly | for ten cents each!"
+    },
+    {
+      "text": "He convinced investors to give him seven hundred thousand dollars.",
+      "caps": "He convinced investors | to give him | seven hundred thousand | dollars."
+    },
+    {
+      "text": "John mailed a official check and asked for his warplane.",
+      "caps": "John mailed | a official check | and asked for | his warplane."
+    },
+    {
+      "text": "The soda company completely panicked and refused.",
+      "caps": "The soda company | completely panicked | and refused."
+    },
+    {
+      "text": "So John took them straight to court!",
+      "caps": "So John took | them straight | to court!"
+    },
+    {
+      "text": "The judge ruled no reasonable person would expect a real jet.",
+      "caps": "The judge ruled | no reasonable person | would expect | a real jet."
+    },
+    {
+      "text": "John lost the lawsuit and got zero planes.",
+      "caps": "John lost | the lawsuit | and got zero | planes."
+    },
+    {
+      "text": "Always read the fine print before trying to buy a fighter jet!",
+      "caps": "Always read | the fine print | before buying | a fighter jet!"
+    }
+  ]
+}
