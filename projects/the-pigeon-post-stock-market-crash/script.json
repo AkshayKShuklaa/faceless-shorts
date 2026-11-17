@@ -1,0 +1,63 @@
+{
+  "title": "The Man Who Broke The London Stock Exchange With Pigeons",
+  "voice": "am_michael",
+  "speed": 1.08,
+  "lead": 0.3,
+  "outro": 1.2,
+  "gap": 0.18,
+  "music": "bounce",
+  "lines": [
+    {
+      "text": "Meet Julius Reuter.",
+      "caps": "Meet | Julius | Reuter."
+    },
+    {
+      "text": "He needed European stock prices fast.",
+      "caps": "He needed | European | stock prices | fast."
+    },
+    {
+      "text": "The telegraph had a seventy-six mile gap.",
+      "caps": "The telegraph | had a | seventy-six mile | gap."
+    },
+    {
+      "text": "Trains were way too slow.",
+      "caps": "Trains were | way | too slow."
+    },
+    {
+      "text": "So he bought forty-five pigeons.",
+      "caps": "So he bought | forty-five | pigeons."
+    },
+    {
+      "text": "Feathered missiles carrying secret market gold.",
+      "caps": "Feathered missiles | carrying | secret market | gold."
+    },
+    {
+      "text": "They flew past the steam trains.",
+      "caps": "They flew past | the steam | trains."
+    },
+    {
+      "text": "Beating the official government news by hours.",
+      "caps": "Beating the | official | government news | by hours."
+    },
+    {
+      "text": "Julius legally front-ran the entire empire.",
+      "caps": "Julius legally | front-ran | the entire | empire."
+    },
+    {
+      "text": "Stocks bought, profits doubled.",
+      "caps": "Stocks bought, | profits | doubled."
+    },
+    {
+      "text": "Nobody suspected the birds.",
+      "caps": "Nobody suspected | the birds."
+    },
+    {
+      "text": "He built a trillion-dollar news giant.",
+      "caps": "He built a | trillion-dollar | news giant."
+    },
+    {
+      "text": "Talk about inside bird trading.",
+      "caps": "Talk about | inside | bird | trading."
+    }
+  ]
+}

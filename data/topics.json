@@ -93,5 +93,15 @@
     "style": "tall-tale",
     "youtube_id": "OMmwF6Hs0Wk",
     "youtube_url": "https://www.youtube.com/watch?v=OMmwF6Hs0Wk"
+  },
+  {
+    "id": "the-pigeon-post-stock-market-crash",
+    "title": "The Man Who Broke The London Stock Exchange With Pigeons",
+    "hook": "In 1850, a man built a private pigeon network faster than the telegraph, legally front-running the entire British Empire for a whole year.",
+    "facts": "Julius Reuter (who later founded Reuters news agency) used a fleet of over 45 homing pigeons in 1850 to bridge the 76-mile gap between the ends of the telegraph lines connecting Brussels and Aachen. Because pigeons flew faster than trains could carry the news, Reuter received European stock market prices hours before the British government and financial institutions, allowing him to dominate the market legally before anyone figured out his avian secret.",
+    "status": "posted",
+    "style": "tall-tale",
+    "youtube_id": "SdiZ6eUChSo",
+    "youtube_url": "https://www.youtube.com/watch?v=SdiZ6eUChSo"
   }
 ]
