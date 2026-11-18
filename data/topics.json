@@ -103,5 +103,15 @@
     "style": "tall-tale",
     "youtube_id": "SdiZ6eUChSo",
     "youtube_url": "https://www.youtube.com/watch?v=SdiZ6eUChSo"
+  },
+  {
+    "id": "the-man-who-hacked-his-credit-card-contract",
+    "title": "The Man Who Rewrote His Credit Card Contract And Sued The Bank",
+    "hook": "This man rewrote his bank's fine print and legally forced them to give him an unlimited credit line.",
+    "facts": "In 2008, Dmitry Agarkov from Voronezh, Russia, received a credit card application from Tinkoff Credit Systems. Instead of signing the standard terms, he scanned the document and changed the fine print to 0% interest, no fees, and added a clause stating the bank would pay him 3 million rubles if they broke the agreement. The bank's employees failed to read the modifications, signed the contract, and issued the card. When the bank tried to sue him years later for late fees, a judge ruled the modified contract was legally binding, ultimately forcing the bank to settle with Agarkov for an undisclosed amount.",
+    "status": "posted",
+    "style": "tall-tale",
+    "youtube_id": "i7JdsKUPsio",
+    "youtube_url": "https://www.youtube.com/watch?v=i7JdsKUPsio"
   }
 ]
