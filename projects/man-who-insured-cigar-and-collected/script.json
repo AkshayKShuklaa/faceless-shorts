@@ -1,0 +1,63 @@
+{
+  "title": "The Man Who Insured His Cigars Against Fire And Claimed Them",
+  "voice": "am_michael",
+  "speed": 1.08,
+  "lead": 0.3,
+  "outro": 1.2,
+  "gap": 0.18,
+  "music": "bounce",
+  "lines": [
+    {
+      "text": "A genius lawyer got paid fifteen thousand dollars for smoking his own cigars.",
+      "caps": "A genius lawyer | got paid | fifteen thousand dollars | for smoking cigars"
+    },
+    {
+      "text": "In North Carolina, Sam bought twenty-four insanely expensive cigars.",
+      "caps": "In North Carolina | Sam bought | twenty-four insanely | expensive cigars"
+    },
+    {
+      "text": "He immediately insured them against every danger, especially fire.",
+      "caps": "He immediately insured | them against danger | especially fire"
+    },
+    {
+      "text": "Over several months, he happily smoked every single one.",
+      "caps": "Over several months | he happily smoked | every single one"
+    },
+    {
+      "text": "Then he filed a massive insurance claim.",
+      "caps": "Then he filed | a massive | insurance claim"
+    },
+    {
+      "text": "He stated the cigars were destroyed in twenty-four small fires.",
+      "caps": "He stated cigars | were destroyed in | twenty-four small fires"
+    },
+    {
+      "text": "The company refused to pay out a single cent.",
+      "caps": "The company refused | to pay out | a single cent"
+    },
+    {
+      "text": "So Sam sued them and took them to court.",
+      "caps": "So Sam sued | them and took | them to court"
+    },
+    {
+      "text": "The judge ruled their policy never defined normal fires.",
+      "caps": "The judge ruled | their policy never | defined normal fires"
+    },
+    {
+      "text": "The insurer was forced to hand over fifteen thousand dollars.",
+      "caps": "The insurer was | forced to hand | over fifteen thousand"
+    },
+    {
+      "text": "Sam cashed the check and celebrated his victory.",
+      "caps": "Sam cashed check | and celebrated | his huge victory"
+    },
+    {
+      "text": "But the insurer instantly had him arrested for felony arson.",
+      "caps": "But the insurer | instantly had him | arrested for arson"
+    },
+    {
+      "text": "He used his payout to pay fines for burning insured property.",
+      "caps": "He used payout | to pay fines | for burning property"
+    }
+  ]
+}
