@@ -1,0 +1,63 @@
+{
+  "title": "The Man Who Bought An Entire Town For $255",
+  "voice": "am_michael",
+  "speed": 1.08,
+  "lead": 0.3,
+  "outro": 1.2,
+  "gap": 0.18,
+  "music": "bounce",
+  "lines": [
+    {
+      "text": "Imagine buying an entire wild west town for two hundred fifty-five dollars.",
+      "caps": "Imagine buying | an entire | wild west town | for two hundred | fifty-five dollars."
+    },
+    {
+      "text": "That is less than a cheap bicycle today.",
+      "caps": "That is less | than a cheap | bicycle today."
+    },
+    {
+      "text": "In nineteen forty, Walter Coffey found an abandoned mining town in Arizona.",
+      "caps": "In nineteen forty, | Walter Coffey found | an abandoned | mining town | in Arizona."
+    },
+    {
+      "text": "The place had thirty full buildings and hundreds of open acres.",
+      "caps": "The place had | thirty full buildings | and hundreds | of open acres."
+    },
+    {
+      "text": "The original owners fled after the silver mines dried up completely.",
+      "caps": "The original owners | fled after | the silver mines | dried up completely."
+    },
+    {
+      "text": "So the local government put the ghost town up for auction.",
+      "caps": "So the local | government put | the ghost town | up for auction."
+    },
+    {
+      "text": "Nobody showed up to place a single bid that morning.",
+      "caps": "Nobody showed up | to place | a single bid | that morning."
+    },
+    {
+      "text": "Walter walked in and slapped down his pocket money.",
+      "caps": "Walter walked in | and slapped down | his pocket money."
+    },
+    {
+      "text": "The auctioneer slammed the gavel down instantly.",
+      "caps": "The auctioneer | slammed the gavel | down instantly."
+    },
+    {
+      "text": "Boom! Walter became the sole supreme ruler of Castle Dome.",
+      "caps": "Boom! Walter became | the sole supreme | ruler of | Castle Dome."
+    },
+    {
+      "text": "He owned every house, store, and dirt road in sight.",
+      "caps": "He owned every | house, store, | and dirt road | in sight."
+    },
+    {
+      "text": "He never paid rent or dealt with noisy neighbors again.",
+      "caps": "He never paid | rent or dealt | with noisy neighbors | again."
+    },
+    {
+      "text": "And you thought your landlord was tough to beat!",
+      "caps": "And you thought | your landlord | was tough | to beat!"
+    }
+  ]
+}
