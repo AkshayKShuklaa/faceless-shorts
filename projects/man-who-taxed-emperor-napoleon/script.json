@@ -1,0 +1,63 @@
+{
+  "title": "The Smuggler Who Outsmarted Napoleon",
+  "voice": "am_michael",
+  "speed": 1.08,
+  "lead": 0.3,
+  "outro": 1.2,
+  "gap": 0.18,
+  "music": "bounce",
+  "lines": [
+    {
+      "text": "Meet the man who legally scammed Napoleon.",
+      "caps": "Meet the man | who legally | scammed Napoleon."
+    },
+    {
+      "text": "In eighteen ten, Jean moved forty tons of contraband.",
+      "caps": "In eighteen ten, | Jean moved forty tons | of contraband."
+    },
+    {
+      "text": "The emperor sent his angriest tax collectors.",
+      "caps": "The emperor sent | his angriest | tax collectors."
+    },
+    {
+      "text": "Jean needed a genius legal loophole.",
+      "caps": "Jean needed | a genius | legal loophole."
+    },
+    {
+      "text": "So he registered his smuggling ship as a sovereign nation.",
+      "caps": "So he registered | his smuggling ship | as a sovereign nation."
+    },
+    {
+      "text": "An official floating embassy on French waters.",
+      "caps": "An official | floating embassy | on French waters."
+    },
+    {
+      "text": "Guards had to salute the cargo as it sailed past.",
+      "caps": "Guards had to salute | the cargo | as it sailed past."
+    },
+    {
+      "text": "Zero taxes paid on millions in silk and gold.",
+      "caps": "Zero taxes paid | on millions | in silk and gold."
+    },
+    {
+      "text": "Napoleon tried to arrest him.",
+      "caps": "Napoleon tried | to arrest him."
+    },
+    {
+      "text": "Jean simply showed his diplomatic passport.",
+      "caps": "Jean simply showed | his diplomatic | passport."
+    },
+    {
+      "text": "The guards were forced to let him walk away.",
+      "caps": "The guards were forced | to let him | walk away."
+    },
+    {
+      "text": "He even billed the government for his trouble.",
+      "caps": "He even billed | the government | for his trouble."
+    },
+    {
+      "text": "Sometimes the best way to beat the system is to own it.",
+      "caps": "Sometimes the best way | to beat the system | is to own it."
+    }
+  ]
+}
