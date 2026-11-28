@@ -1,0 +1,63 @@
+{
+  "title": "The Ice Cream Vendor Who Cracked A TV Game Show",
+  "voice": "am_michael",
+  "speed": 1.08,
+  "lead": 0.3,
+  "outro": 1.2,
+  "gap": 0.18,
+  "music": "bounce",
+  "lines": [
+    {
+      "text": "In nineteen eighty-four, an unemployed ice cream driver broke television.",
+      "caps": "In nineteen | eighty-four, | an unemployed | ice cream driver | broke television."
+    },
+    {
+      "text": "He won over one hundred ten thousand dollars in a single day!",
+      "caps": "He won | over one hundred | ten thousand dollars | in a single day!"
+    },
+    {
+      "text": "Michael recorded endless game show episodes on his videotape player.",
+      "caps": "Michael recorded | endless game show | episodes on his | videotape player."
+    },
+    {
+      "text": "The host promised a completely random flashing board.",
+      "caps": "The host promised | a completely random | flashing board."
+    },
+    {
+      "text": "But Michael noticed it was actually just five repeating patterns.",
+      "caps": "But Michael noticed | it was actually | just five | repeating patterns."
+    },
+    {
+      "text": "He memorized every single square frame by frame.",
+      "caps": "He memorized | every single square | frame by frame."
+    },
+    {
+      "text": "When he got onto the show, he hit start.",
+      "caps": "When he got | onto the show, | he hit start."
+    },
+    {
+      "text": "He landed on big cash and free spins forty-five times in a row!",
+      "caps": "He landed on | big cash and free spins | forty-five times | in a row!"
+    },
+    {
+      "text": "He never landed on a single loss square.",
+      "caps": "He never landed | on a single | loss square."
+    },
+    {
+      "text": "Producers paused the show claiming he was cheating.",
+      "caps": "Producers paused | the show | claiming he was | cheating."
+    },
+    {
+      "text": "They checked the code, but realized he broke zero rules.",
+      "caps": "They checked | the code, | but realized | he broke zero rules."
+    },
+    {
+      "text": "The network had to hand over all the cash.",
+      "caps": "The network had | to hand over | all the cash."
+    },
+    {
+      "text": "He simply outsmarted the machine with a home VCR!",
+      "caps": "He simply outsmarted | the machine | with a home | VCR!"
+    }
+  ]
+}
