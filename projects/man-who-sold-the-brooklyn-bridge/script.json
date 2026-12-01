@@ -1,0 +1,63 @@
+{
+  "title": "The Con Artist Who Sold The Brooklyn Bridge Twice A Week",
+  "voice": "am_michael",
+  "speed": 1.08,
+  "lead": 0.3,
+  "outro": 1.2,
+  "gap": 0.18,
+  "music": "bounce",
+  "lines": [
+    {
+      "text": "Imagine selling the Brooklyn Bridge twice a week for fifty thousand dollars.",
+      "caps": "Imagine selling | the Brooklyn Bridge | twice a week | for fifty thousand!"
+    },
+    {
+      "text": "Meet George, history's most shameless smooth talking scammer.",
+      "caps": "Meet George, | history's most | shameless smooth talking | scammer."
+    },
+    {
+      "text": "He targeted clueless wealthy tourists arriving in New York.",
+      "caps": "He targeted clueless | wealthy tourists | arriving in | New York."
+    },
+    {
+      "text": "George forged official deeds proving he owned major city landmarks.",
+      "caps": "George forged | official deeds | proving he owned | city landmarks."
+    },
+    {
+      "text": "He promised buyers they could build toll booths for instant passive income.",
+      "caps": "He promised buyers | they could build | toll booths for | passive income."
+    },
+    {
+      "text": "Tourists handed over thousands in cash, thinking they bought a goldmine.",
+      "caps": "Tourists handed over | thousands in cash, | thinking they bought | a goldmine."
+    },
+    {
+      "text": "One buyer literally tried installing wooden toll gates on the bridge.",
+      "caps": "One buyer | literally tried | installing toll gates | on the bridge."
+    },
+    {
+      "text": "Actual police officers had to stop him and explain the harsh truth.",
+      "caps": "Actual police | officers had to | stop him and | explain the truth."
+    },
+    {
+      "text": "George didn't stop there. He also sold the Statue of Liberty!",
+      "caps": "George didn't stop. | He even sold | the Statue | of Liberty!"
+    },
+    {
+      "text": "Plus Madison Square Garden and the Metropolitan Museum of Art.",
+      "caps": "Plus Madison | Square Garden | and the Met | Museum of Art."
+    },
+    {
+      "text": "In nineteen twenty-eight, his incredible streak finally ran out.",
+      "caps": "In nineteen | twenty-eight, | his streak | finally ran out."
+    },
+    {
+      "text": "Judges sentenced the ultimate salesman to life in Sing Sing prison.",
+      "caps": "Judges sentenced | the ultimate salesman | to life | in prison."
+    },
+    {
+      "text": "Remember, if someone offers you a bridge, ask for a discount!",
+      "caps": "Remember, if | someone offers a bridge, | ask for | a discount!"
+    }
+  ]
+}
