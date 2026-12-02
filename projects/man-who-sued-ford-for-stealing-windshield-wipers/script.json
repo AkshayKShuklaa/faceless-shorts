@@ -1,0 +1,63 @@
+{
+  "title": "The College Professor Who Won $30 Million From Ford Over Windshield Wipers",
+  "voice": "am_michael",
+  "speed": 1.08,
+  "lead": 0.3,
+  "outro": 1.2,
+  "gap": 0.18,
+  "music": "bounce",
+  "lines": [
+    {
+      "text": "This professor beat Ford for thirty million dollars!",
+      "caps": "This professor | beat Ford | for thirty | million dollars!"
+    },
+    {
+      "text": "All over blinking windshield wipers.",
+      "caps": "All over | blinking windshield | wipers."
+    },
+    {
+      "text": "In nineteen sixty-four, Robert invented a brand new wiper.",
+      "caps": "In nineteen | sixty-four, Robert | invented a brand | new wiper."
+    },
+    {
+      "text": "He showed his prototype straight to Ford.",
+      "caps": "He showed | his prototype | straight to | Ford."
+    },
+    {
+      "text": "Ford laughed, rejected him, and sent him home.",
+      "caps": "Ford laughed, | rejected him, | and sent him | home."
+    },
+    {
+      "text": "Then Ford released the exact same design on their cars!",
+      "caps": "Then Ford | released the exact | same design | on their cars!"
+    },
+    {
+      "text": "Robert refused to take a small settlement.",
+      "caps": "Robert refused | to take a | small settlement."
+    },
+    {
+      "text": "He taught himself patent law from scratch.",
+      "caps": "He taught | himself patent | law from | scratch."
+    },
+    {
+      "text": "He spent twenty-six long years in court.",
+      "caps": "He spent | twenty-six long | years in | court."
+    },
+    {
+      "text": "He even sued Chrysler while fighting Ford!",
+      "caps": "He even | sued Chrysler | while fighting | Ford!"
+    },
+    {
+      "text": "Finally, the judges ordered massive payouts.",
+      "caps": "Finally, the | judges ordered | massive payouts."
+    },
+    {
+      "text": "He walked away with thirty million dollars total!",
+      "caps": "He walked | away with | thirty million | dollars total!"
+    },
+    {
+      "text": "Never steal wipers from a professor with time!",
+      "caps": "Never steal | wipers from | a professor | with time!"
+    }
+  ]
+}
