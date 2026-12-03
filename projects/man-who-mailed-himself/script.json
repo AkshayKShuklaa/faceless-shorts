@@ -1,0 +1,67 @@
+{
+  "title": "The Man Who Mailed Himself Across America For $15",
+  "voice": "am_michael",
+  "speed": 1.08,
+  "lead": 0.3,
+  "outro": 1.2,
+  "gap": 0.18,
+  "music": "bounce",
+  "lines": [
+    {
+      "text": "This man traveled four hundred miles for just fifteen cents.",
+      "caps": "Four hundred | miles | fifteen cents"
+    },
+    {
+      "text": "He didn't buy a ticket, he bought stamps.",
+      "caps": "No ticket | bought | stamps"
+    },
+    {
+      "text": "In nineteen thirteen, Sandford Mullins needed to reach New York.",
+      "caps": "Nineteen thirteen | reach | New York"
+    },
+    {
+      "text": "But the train fare was way too expensive.",
+      "caps": "Train fare | way | too expensive"
+    },
+    {
+      "text": "Sandford noticed a glitch in the new Parcel Post laws.",
+      "caps": "Glitch | Parcel | Post laws"
+    },
+    {
+      "text": "There was no rule saying humans weren't packages.",
+      "caps": "No rule | humans | weren't packages"
+    },
+    {
+      "text": "He slapped postage onto his coat and hopped in a crate.",
+      "caps": "Slapped postage | hopped | in crate"
+    },
+    {
+      "text": "The postal workers didn't even blink.",
+      "caps": "Workers | didn't | even blink"
+    },
+    {
+      "text": "They hauled him onto the mail train like a sack of beans.",
+      "caps": "Hauled him | like | sack beans"
+    },
+    {
+      "text": "He spent the night bouncing between letters and boxes.",
+      "caps": "Bouncing | between | boxes"
+    },
+    {
+      "text": "Next morning, he was hand-delivered to his destination.",
+      "caps": "Hand delivered | to | destination"
+    },
+    {
+      "text": "He saved a fortune and arrived on time.",
+      "caps": "Saved | a | fortune"
+    },
+    {
+      "text": "The government banned mailing people shortly after.",
+      "caps": "Banned | mailing | people"
+    },
+    {
+      "text": "I guess first class really meant something back then.",
+      "caps": "First class | meant | something"
+    }
+  ]
+}
