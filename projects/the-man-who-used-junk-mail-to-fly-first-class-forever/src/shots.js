@@ -1,4 +1,4 @@
-// The Man Who Exploited A Credit Card Loophole To Earn 100 Million Frequent Flyer Miles - Auto-Generated Tall Tale 3D shots
+// The Man Who Exploited A Bank's Postal Error To Live In First Class - Auto-Generated Tall Tale 3D shots
 import * as THREE from 'three';
 import { ctx, clamp, lerp, seg, eo, eio, eob } from './core/lib.js';
 import { L, Wd, T } from './core/timing.js';
@@ -56,74 +56,157 @@ export function buildShots(E) {
 
   // ── 1 ──
   { const st = cut(0);
-    add({ id: 'S01', at: st, note: "In two thousand nine, Brad found the ult", draw(lt, d, t, blit) {
+    add({ id: 'S01', at: st, note: "In nineteen eighty-seven, one man paid z", draw(lt, d, t, blit) {
       const k = eio(clamp(lt / d)); const z = ST.buildings[0]?.z || 0;
-      stHero.group.visible = true; stAntag.group.visible = false;
-      stHero.at(-4.65, 0.18, z - 1.5); stAntag.at(-4.65, 0.18, z - 1.5);
-      stHero.set({ mood: 'happy', talk: talk(t, 0), blink: blink(t),   armL: [20, 10], armR: [35, -20] });
-      stAntag.set({ mood: 'happy', talk: talk(t, 0), blink: blink(t, 1.2) });
-      shoot(ST.scene, streetPeople(), V3(-1.50, 2.30, z - 6.0), V3(-1.90, 1.65, z - 5.2), V3(-4.8, 1.15, z - 1.5), null, k, LOOKS.street);
-      blit();
-    } });
-    cue(st + 0.02, 'whoosh'); }
-
-  // ── 2 ──
-  { const st = cut(1);
-    add({ id: 'S02', at: st, note: "The US Mint launched a crazy free shippi", draw(lt, d, t, blit) {
-      const k = eio(clamp(lt / d)); const z = ST.buildings[0]?.z || 0;
-      inHero.group.visible = false; inAntag.group.visible = true; inClerk.group.visible = false;
+      inHero.group.visible = true; inAntag.group.visible = false; inClerk.group.visible = false;
       inHero.at(0, 0, -2.4); inAntag.at(0, 0, -2.4); inClerk.at(0, 0, -2.4);
-      inHero.set({ mood: 'happy', talk: talk(t, 0), blink: blink(t),   armL: [20, 10], armR: [35, -20] });
-      inAntag.set({ mood: 'happy', talk: talk(t, 1), blink: blink(t, 1.1) });
-      inClerk.set({ mood: 'happy', talk: talk(t, 0), blink: blink(t, 0.5) });
-      shoot(IN.scene, inPeople, V3(0.55, 1.85, 1.30), V3(-0.35, 1.75, 0.70), V3(0, 1.15, -2.4), null, k, LOOKS.room);
+      inHero.set({ mood: 'smug', talk: talk(t, 0), blink: blink(t),   armL: [20, 10], armR: [35, -20] });
+      inAntag.set({ mood: 'smug', talk: talk(t, 0), blink: blink(t, 1.1) });
+      inClerk.set({ mood: 'smug', talk: talk(t, 0), blink: blink(t, 0.5) });
+      shoot(IN.scene, inPeople, V3(0.20, 1.85, 1.70), V3(-0.10, 1.75, 0.95), V3(0, 1.15, -2.4), null, k, LOOKS.room);
       blit();
     } });
     cue(st + 0.02, 'ding'); }
 
-  // ── 3 ──
-  { const st = cut(2);
-    add({ id: 'S03', at: st, note: "They mailed golden dollar coins right to", draw(lt, d, t, blit) {
+  // ── 2 ──
+  { const st = cut(1);
+    add({ id: 'S02', at: st, note: "He found an golden pass glitch that cost", draw(lt, d, t, blit) {
       const k = eio(clamp(lt / d)); const z = ST.buildings[0]?.z || 0;
       stHero.group.visible = false; stAntag.group.visible = true;
       stHero.at(-4.65, 0.18, z - 1.5); stAntag.at(-4.65, 0.18, z - 1.5);
-      stHero.set({ mood: 'neutral', talk: talk(t, 0), blink: blink(t),   armL: [20, 10], armR: [35, -20] });
-      stAntag.set({ mood: 'neutral', talk: talk(t, 1), blink: blink(t, 1.2) });
-      shoot(ST.scene, streetPeople(), V3(-0.70, 2.30, z - 6.0), V3(-1.90, 1.65, z - 5.2), V3(-4.8, 1.15, z - 1.5), null, k, LOOKS.street);
+      stHero.set({ mood: 'happy', talk: talk(t, 0), blink: blink(t),   armL: [20, 10], armR: [35, -20] });
+      stAntag.set({ mood: 'happy', talk: talk(t, 1), blink: blink(t, 1.2) });
+      shoot(ST.scene, streetPeople(), V3(-1.10, 1.90, z - 6.0), V3(-2.25, 1.65, z - 5.2), V3(-4.8, 1.15, z - 1.5), null, k, LOOKS.street);
       blit();
     } });
-    cue(st + 0.02, 'pop'); }
+    cue(st + 0.02, 'whoosh'); }
 
-  // ── 4 ──
-  { const st = cut(3);
-    add({ id: 'S04', at: st, note: "With zero shipping fees and face value c", draw(lt, d, t, blit) {
+  // ── 3 ──
+  { const st = cut(2);
+    add({ id: 'S03', at: st, note: "Steven bought a lifetime unlimited fligh", draw(lt, d, t, blit) {
       const k = eio(clamp(lt / d)); const z = ST.buildings[0]?.z || 0;
       inHero.group.visible = true; inAntag.group.visible = false; inClerk.group.visible = false;
       inHero.at(0, 0, -2.4); inAntag.at(0, 0, -2.4); inClerk.at(0, 0, -2.4);
       inHero.set({ mood: 'happy', talk: talk(t, 0), blink: blink(t),   armL: [20, 10], armR: [35, -20] });
       inAntag.set({ mood: 'happy', talk: talk(t, 0), blink: blink(t, 1.1) });
       inClerk.set({ mood: 'happy', talk: talk(t, 0), blink: blink(t, 0.5) });
-      shoot(IN.scene, inPeople, V3(0.20, 1.85, 1.30), V3(-0.35, 1.75, 0.70), V3(0, 1.15, -2.4), null, k, LOOKS.room);
+      shoot(IN.scene, inPeople, V3(0.90, 1.85, 1.70), V3(-0.10, 1.75, 0.95), V3(0, 1.15, -2.4), null, k, LOOKS.room);
       blit();
     } });
     cue(st + 0.02, 'sparkle'); }
 
+  // ── 4 ──
+  { const st = cut(3);
+    add({ id: 'S04', at: st, note: "He could bring any companion anywhere on", draw(lt, d, t, blit) {
+      const k = eio(clamp(lt / d)); const z = ST.buildings[0]?.z || 0;
+      inHero.group.visible = true; inAntag.group.visible = true; inClerk.group.visible = false;
+      inHero.at(-0.45, 0, -2.4); inAntag.at(0.45, 0, -2.4); inClerk.at(0, 0, -2.4);
+      inHero.set({ mood: 'happy', talk: talk(t, 0), blink: blink(t),   armL: [20, 10], armR: [35, -20] });
+      inAntag.set({ mood: 'worried', talk: talk(t, 0), blink: blink(t, 1.1) });
+      inClerk.set({ mood: 'happy', talk: talk(t, 0), blink: blink(t, 0.5) });
+      shoot(IN.scene, inPeople, V3(0.20, 1.85, 1.30), V3(-0.35, 1.75, 0.70), V3(0, 1.15, -2.4), null, k, LOOKS.room);
+      blit();
+    } });
+    cue(st + 0.02, 'pop'); }
+
   // ── 5 ──
   { const st = cut(4);
-    add({ id: 'S05', at: st, note: "Brad realized he could buy millions usin", draw(lt, d, t, blit) {
+    add({ id: 'S05', at: st, note: "So Steven started inviting random strang", draw(lt, d, t, blit) {
       const k = eio(clamp(lt / d)); const z = ST.buildings[0]?.z || 0;
       stHero.group.visible = true; stAntag.group.visible = false;
       stHero.at(-4.65, 0.18, z - 1.5); stAntag.at(-4.65, 0.18, z - 1.5);
-      stHero.set({ mood: 'happy', talk: talk(t, 0), blink: blink(t),   armL: [20, 10], armR: [35, -20] });
+      stHero.set({ mood: 'happy', talk: talk(t, 0), blink: blink(t), legs: 'walk', phase: t * 3,  armL: [20, 10], armR: [35, -20] });
       stAntag.set({ mood: 'happy', talk: talk(t, 0), blink: blink(t, 1.2) });
       shoot(ST.scene, streetPeople(), V3(-1.10, 2.30, z - 6.0), V3(-1.90, 1.65, z - 5.2), V3(-4.8, 1.15, z - 1.5), null, k, LOOKS.street);
       blit();
     } });
-    cue(st + 0.02, 'ding'); }
+    cue(st + 0.02, 'plop'); }
 
   // ── 6 ──
   { const st = cut(5);
-    add({ id: 'S06', at: st, note: "He stacked rewards points on every singl", draw(lt, d, t, blit) {
+    add({ id: 'S06', at: st, note: "Need a Paris lunch? He booked extra seat", draw(lt, d, t, blit) {
+      const k = eio(clamp(lt / d)); const z = ST.buildings[0]?.z || 0;
+      inHero.group.visible = false; inAntag.group.visible = false; inClerk.group.visible = true;
+      inHero.at(0, 0, -2.4); inAntag.at(0, 0, -2.4); inClerk.at(0, 0, -2.4);
+      inHero.set({ mood: 'happy', talk: talk(t, 1), blink: blink(t),   armL: [20, 10], armR: [35, -20] });
+      inAntag.set({ mood: 'happy', talk: talk(t, 0), blink: blink(t, 1.1) });
+      inClerk.set({ mood: 'happy', talk: talk(t, 1), blink: blink(t, 0.5) });
+      shoot(IN.scene, inPeople, V3(0.90, 1.85, 1.30), V3(-0.35, 1.75, 0.70), V3(0, 1.15, -2.4), null, k, LOOKS.room);
+      blit();
+    } });
+    cue(st + 0.02, 'boing'); }
+
+  // ── 7 ──
+  { const st = cut(6);
+    add({ id: 'S07', at: st, note: "He flew over ten thousand times and ate ", draw(lt, d, t, blit) {
+      const k = eio(clamp(lt / d)); const z = ST.buildings[0]?.z || 0;
+      mdHero.group.visible = true; mdAntag.group.visible = false;
+      mdHero.at(0, 0, -1.0); mdAntag.at(0, 0, -1.0);
+      mdHero.set({ mood: 'smug', talk: talk(t, 0), blink: blink(t),   armL: [20, 10], armR: [35, -20] });
+      mdAntag.set({ mood: 'smug', talk: talk(t, 0), blink: blink(t, 1.3) });
+      shoot(MD.scene, mdPeople, V3(-0.60, 1.7, 4.2), V3(0.20, 1.55, 3.0), V3(0, 1.15, -1.0), null, k, LOOKS.field);
+      blit();
+    } });
+    cue(st + 0.02, 'sparkle'); }
+
+  // ── 8 ──
+  { const st = cut(7);
+    add({ id: 'S08', at: st, note: "He even reserved seats for imaginary fri", draw(lt, d, t, blit) {
+      const k = eio(clamp(lt / d)); const z = ST.buildings[0]?.z || 0;
+      inHero.group.visible = false; inAntag.group.visible = true; inClerk.group.visible = false;
+      inHero.at(0, 0, -2.4); inAntag.at(0, 0, -2.4); inClerk.at(0, 0, -2.4);
+      inHero.set({ mood: 'angry', talk: talk(t, 0), blink: blink(t),   armL: [20, 10], armR: [35, -20] });
+      inAntag.set({ mood: 'angry', talk: talk(t, 1), blink: blink(t, 1.1) });
+      inClerk.set({ mood: 'angry', talk: talk(t, 0), blink: blink(t, 0.5) });
+      shoot(IN.scene, inPeople, V3(0.55, 1.85, 1.30), V3(-0.35, 1.75, 0.70), V3(0, 1.15, -2.4), null, k, LOOKS.room);
+      blit();
+    } });
+    cue(st + 0.02, 'thud'); }
+
+  // ── 9 ──
+  { const st = cut(8);
+    add({ id: 'S09', at: st, note: "The airline realized this single guy was", draw(lt, d, t, blit) {
+      const k = eio(clamp(lt / d)); const z = ST.buildings[0]?.z || 0;
+      inHero.group.visible = false; inAntag.group.visible = true; inClerk.group.visible = false;
+      inHero.at(0, 0, -2.4); inAntag.at(0, 0, -2.4); inClerk.at(0, 0, -2.4);
+      inHero.set({ mood: 'happy', talk: talk(t, 0), blink: blink(t),   armL: [20, 10], armR: [35, -20] });
+      inAntag.set({ mood: 'happy', talk: talk(t, 1), blink: blink(t, 1.1) });
+      inClerk.set({ mood: 'happy', talk: talk(t, 0), blink: blink(t, 0.5) });
+      shoot(IN.scene, inPeople, V3(0.90, 1.85, 1.70), V3(-0.10, 1.75, 0.95), V3(0, 1.15, -2.4), null, k, LOOKS.room);
+      blit();
+    } });
+    cue(st + 0.02, 'whoosh'); }
+
+  // ── 10 ──
+  { const st = cut(9);
+    add({ id: 'S10', at: st, note: "They sent private investigators to stalk", draw(lt, d, t, blit) {
+      const k = eio(clamp(lt / d)); const z = ST.buildings[0]?.z || 0;
+      stHero.group.visible = false; stAntag.group.visible = true;
+      stHero.at(-4.65, 0.18, z - 1.5); stAntag.at(-4.65, 0.18, z - 1.5);
+      stHero.set({ mood: 'angry', talk: talk(t, 0), blink: blink(t),   armL: [20, 10], armR: [35, -20] });
+      stAntag.set({ mood: 'angry', talk: talk(t, 1), blink: blink(t, 1.2) });
+      shoot(ST.scene, streetPeople(), V3(-1.50, 1.90, z - 6.0), V3(-2.25, 1.65, z - 5.2), V3(-4.8, 1.15, z - 1.5), null, k, LOOKS.street);
+      blit();
+    } });
+    cue(st + 0.02, 'ding'); }
+
+  // ── 11 ──
+  { const st = cut(10);
+    add({ id: 'S11', at: st, note: "Finally in two thousand eight, guards st", draw(lt, d, t, blit) {
+      const k = eio(clamp(lt / d)); const z = ST.buildings[0]?.z || 0;
+      inHero.group.visible = false; inAntag.group.visible = false; inClerk.group.visible = true;
+      inHero.at(0, 0, -2.4); inAntag.at(0, 0, -2.4); inClerk.at(0, 0, -2.4);
+      inHero.set({ mood: 'happy', talk: talk(t, 0), blink: blink(t),   armL: [20, 10], armR: [35, -20] });
+      inAntag.set({ mood: 'happy', talk: talk(t, 0), blink: blink(t, 1.1) });
+      inClerk.set({ mood: 'happy', talk: talk(t, 1), blink: blink(t, 0.5) });
+      shoot(IN.scene, inPeople, V3(0.55, 1.85, 1.70), V3(-0.10, 1.75, 0.95), V3(0, 1.15, -2.4), null, k, LOOKS.room);
+      blit();
+    } });
+    cue(st + 0.02, 'thud'); }
+
+  // ── 12 ──
+  { const st = cut(11);
+    add({ id: 'S12', at: st, note: "They revoked his pass forever after he l", draw(lt, d, t, blit) {
       const k = eio(clamp(lt / d)); const z = ST.buildings[0]?.z || 0;
       inHero.group.visible = true; inAntag.group.visible = false; inClerk.group.visible = false;
       inHero.at(0, 0, -2.4); inAntag.at(0, 0, -2.4); inClerk.at(0, 0, -2.4);
@@ -133,98 +216,17 @@ export function buildShots(E) {
       shoot(IN.scene, inPeople, V3(0.90, 1.85, 1.30), V3(-0.35, 1.75, 0.70), V3(0, 1.15, -2.4), null, k, LOOKS.room);
       blit();
     } });
-    cue(st + 0.02, 'pop'); }
-
-  // ── 7 ──
-  { const st = cut(6);
-    add({ id: 'S07', at: st, note: "Delivery trucks started parking in his d", draw(lt, d, t, blit) {
-      const k = eio(clamp(lt / d)); const z = ST.buildings[0]?.z || 0;
-      stHero.group.visible = true; stAntag.group.visible = false;
-      stHero.at(-4.65, 0.18, z - 1.5); stAntag.at(-4.65, 0.18, z - 1.5);
-      stHero.set({ mood: 'tired', talk: talk(t, 0), blink: blink(t),   armL: [20, 10], armR: [35, -20] });
-      stAntag.set({ mood: 'tired', talk: talk(t, 0), blink: blink(t, 1.2) });
-      shoot(ST.scene, streetPeople(), V3(-1.50, 2.30, z - 6.0), V3(-1.90, 1.65, z - 5.2), V3(-4.8, 1.15, z - 1.5), null, k, LOOKS.street);
-      blit();
-    } });
-    cue(st + 0.02, 'thud'); }
-
-  // ── 8 ──
-  { const st = cut(7);
-    add({ id: 'S08', at: st, note: "His house literally filled up with heavy", draw(lt, d, t, blit) {
-      const k = eio(clamp(lt / d)); const z = ST.buildings[0]?.z || 0;
-      inHero.group.visible = true; inAntag.group.visible = false; inClerk.group.visible = false;
-      inHero.at(0, 0, -2.4); inAntag.at(0, 0, -2.4); inClerk.at(0, 0, -2.4);
-      inHero.set({ mood: 'happy', talk: talk(t, 0), blink: blink(t),   armL: [20, 10], armR: [35, -20] });
-      inAntag.set({ mood: 'happy', talk: talk(t, 0), blink: blink(t, 1.1) });
-      inClerk.set({ mood: 'happy', talk: talk(t, 0), blink: blink(t, 0.5) });
-      shoot(IN.scene, inPeople, V3(0.55, 1.85, 1.30), V3(-0.35, 1.75, 0.70), V3(0, 1.15, -2.4), null, k, LOOKS.room);
-      blit();
-    } });
-    cue(st + 0.02, 'boing'); }
-
-  // ── 9 ──
-  { const st = cut(8);
-    add({ id: 'S09', at: st, note: "Then he dragged cartloads straight to th", draw(lt, d, t, blit) {
-      const k = eio(clamp(lt / d)); const z = ST.buildings[0]?.z || 0;
-      inHero.group.visible = false; inAntag.group.visible = false; inClerk.group.visible = true;
-      inHero.at(0, 0, -2.4); inAntag.at(0, 0, -2.4); inClerk.at(0, 0, -2.4);
-      inHero.set({ mood: 'happy', talk: talk(t, 0), blink: blink(t),   armL: [20, 10], armR: [35, -20] });
-      inAntag.set({ mood: 'happy', talk: talk(t, 0), blink: blink(t, 1.1) });
-      inClerk.set({ mood: 'happy', talk: talk(t, 1), blink: blink(t, 0.5) });
-      shoot(IN.scene, inPeople, V3(0.90, 1.85, 1.70), V3(-0.10, 1.75, 0.95), V3(0, 1.15, -2.4), null, k, LOOKS.room);
-      blit();
-    } });
-    cue(st + 0.02, 'whoosh'); }
-
-  // ── 10 ──
-  { const st = cut(9);
-    add({ id: 'S10', at: st, note: "Depositing the cash to instantly pay his", draw(lt, d, t, blit) {
-      const k = eio(clamp(lt / d)); const z = ST.buildings[0]?.z || 0;
-      inHero.group.visible = false; inAntag.group.visible = false; inClerk.group.visible = true;
-      inHero.at(0, 0, -2.4); inAntag.at(0, 0, -2.4); inClerk.at(0, 0, -2.4);
-      inHero.set({ mood: 'neutral', talk: talk(t, 0), blink: blink(t),   armL: [20, 10], armR: [35, -20] });
-      inAntag.set({ mood: 'neutral', talk: talk(t, 0), blink: blink(t, 1.1) });
-      inClerk.set({ mood: 'neutral', talk: talk(t, 1), blink: blink(t, 0.5) });
-      shoot(IN.scene, inPeople, V3(0.20, 1.85, 1.30), V3(-0.35, 1.75, 0.70), V3(0, 1.15, -2.4), null, k, LOOKS.room);
-      blit();
-    } });
-    cue(st + 0.02, 'ding'); }
-
-  // ── 11 ──
-  { const st = cut(10);
-    add({ id: 'S11', at: st, note: "He kept millions of miles without spendi", draw(lt, d, t, blit) {
-      const k = eio(clamp(lt / d)); const z = ST.buildings[0]?.z || 0;
-      stHero.group.visible = true; stAntag.group.visible = false;
-      stHero.at(-4.65, 0.18, z - 1.5); stAntag.at(-4.65, 0.18, z - 1.5);
-      stHero.set({ mood: 'happy', talk: talk(t, 0), blink: blink(t),   armL: [20, 10], armR: [35, -20] });
-      stAntag.set({ mood: 'happy', talk: talk(t, 0), blink: blink(t, 1.2) });
-      shoot(ST.scene, streetPeople(), V3(-1.10, 2.30, z - 6.0), V3(-1.90, 1.65, z - 5.2), V3(-4.8, 1.15, z - 1.5), null, k, LOOKS.street);
-      blit();
-    } });
-    cue(st + 0.02, 'sparkle'); }
-
-  // ── 12 ──
-  { const st = cut(11);
-    add({ id: 'S12', at: st, note: "Free first-class flights for life, court", draw(lt, d, t, blit) {
-      const k = eio(clamp(lt / d)); const z = ST.buildings[0]?.z || 0;
-      stHero.group.visible = true; stAntag.group.visible = true;
-      stHero.at(-4.65, 0.18, z - 1.5); stAntag.at(-5.25, 0.18, z - 1.9);
-      stHero.set({ mood: 'smug', talk: talk(t, 0), blink: blink(t),   armL: [20, 10], armR: [35, -20] });
-      stAntag.set({ mood: 'shock', talk: talk(t, 0), blink: blink(t, 1.2) });
-      shoot(ST.scene, streetPeople(), V3(-0.70, 1.90, z - 6.0), V3(-2.25, 1.65, z - 5.2), V3(-4.8, 1.15, z - 1.5), null, k, LOOKS.street);
-      blit();
-    } });
-    cue(st + 0.02, 'ding'); }
+    cue(st + 0.02, 'plop'); }
 
   // ── 13 ──
   { const st = cut(12);
-    add({ id: 'S13', at: st, note: "Sometimes the government pays for your v", draw(lt, d, t, blit) {
+    add({ id: 'S13', at: st, note: "His response? Best vacation of my life.", draw(lt, d, t, blit) {
       const k = eio(clamp(lt / d)); const z = ST.buildings[0]?.z || 0;
-      stHero.group.visible = true; stAntag.group.visible = false;
-      stHero.at(-4.65, 0.18, z - 1.5); stAntag.at(-4.65, 0.18, z - 1.5);
-      stHero.set({ mood: 'happy', talk: talk(t, 0), blink: blink(t),   armL: [20, 10], armR: [35, -20] });
-      stAntag.set({ mood: 'happy', talk: talk(t, 0), blink: blink(t, 1.2) });
-      shoot(ST.scene, streetPeople(), V3(-1.50, 2.30, z - 6.0), V3(-1.90, 1.65, z - 5.2), V3(-4.8, 1.15, z - 1.5), null, k, LOOKS.street);
+      mdHero.group.visible = true; mdAntag.group.visible = false;
+      mdHero.at(0, 0, -1.0); mdAntag.at(0, 0, -1.0);
+      mdHero.set({ mood: 'happy', talk: talk(t, 0), blink: blink(t),   armL: [20, 10], armR: [35, -20] });
+      mdAntag.set({ mood: 'happy', talk: talk(t, 0), blink: blink(t, 1.3) });
+      shoot(MD.scene, mdPeople, V3(-0.60, 1.7, 4.2), V3(0.20, 1.55, 3.0), V3(0, 1.15, -1.0), null, k, LOOKS.field);
       blit();
     } });
     cue(st + 0.02, 'pop'); }

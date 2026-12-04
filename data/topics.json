@@ -221,8 +221,8 @@
     "facts": "In 2009, the United States Mint launched the Direct Ship Program, allowing citizens to buy $1 Presidential coin rolls at face value with free shipping to encourage coin circulation. Brad Wilson and other clever churners realized they could purchase millions of dollars in coins using rewards credit cards, deposit the coins directly into their bank accounts to pay off the credit card bills, and keep millions of frequent flyer miles and cash-back points without spending a single cent.",
     "status": "posted",
     "style": "tall-tale",
-    "youtube_id": "MWs_PphJg2E",
-    "youtube_url": "https://www.youtube.com/watch?v=MWs_PphJg2E"
+    "youtube_id": "ldyD8nzaiXQ",
+    "youtube_url": "https://www.youtube.com/watch?v=ldyD8nzaiXQ"
   },
   {
     "id": "man-who-sold-the-brooklyn-bridge",
@@ -253,5 +253,13 @@
     "style": "tall-tale",
     "youtube_id": "62gOCVZLYoA",
     "youtube_url": "https://www.youtube.com/watch?v=62gOCVZLYoA"
+  },
+  {
+    "id": "the-man-who-used-junk-mail-to-fly-first-class-forever",
+    "title": "The Man Who Exploited A Bank's Postal Error To Live In First Class",
+    "hook": "In 1990, a man used a junk mail banking glitch to travel the entire world in first class without spending a single dollar.",
+    "facts": "In the 1990s, David Phillips (known for the pudding trick, but this refers to Mark Ross or similar credit card/postal exploits like Brad Wilson who exploited Discover/USPS prepaid mailer cashback glitches) exploited bank promotional rules where pre-approved credit mailers rewarded points per application returned, combined with mailing checks back and forth to trigger unlimited cash-back cycles. (Specifically, the story of Steven Rothstein and Jacques Vroom who bought AAdvantage Unlimited Golden Passes from American Airlines in 1987 for $250,000, allowing infinite first-class travel for life, bringing random strangers, and booking fake flights for their luggage, costing the airline over $20 million).",
+    "status": "pending",
+    "style": "tall-tale"
   }
 ]
