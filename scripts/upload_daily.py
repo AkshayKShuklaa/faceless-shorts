@@ -48,15 +48,16 @@ def main():
         privacy_status=privacy,
     )
 
-    # Mark topic as posted in data/topics.json
+    # Mark topic as posted in data/topics.json (prefer non-posted match if duplicate IDs exist)
     if TOPICS_FILE.exists():
         topics = json.loads(TOPICS_FILE.read_text(encoding="utf-8"))
-        for t in topics:
-            if t.get("id") == topic_id:
-                t["status"] = "posted"
-                t["youtube_id"] = video_id
-                t["youtube_url"] = video_url
-                break
+        target = next((t for t in topics if t.get("id") == topic_id and t.get("status") != "posted"), None)
+        if target is None:
+            target = next((t for t in topics if t.get("id") == topic_id), None)
+        if target is not None:
+            target["status"] = "posted"
+            target["youtube_id"] = video_id
+            target["youtube_url"] = video_url
         TOPICS_FILE.write_text(json.dumps(topics, indent=2), encoding="utf-8")
         print(f"\nUpdated {TOPICS_FILE}: marked '{topic_id}' as posted.")
 

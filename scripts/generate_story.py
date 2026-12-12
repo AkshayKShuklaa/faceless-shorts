@@ -414,6 +414,19 @@ Return a JSON object with this exact structure:
     print(f"[AI Generator] Successfully created project files for '{topic_id}' at {proj_dir}")
 
 
+def _unique_slug(raw_id: str, title: str, existing_ids: set[str]) -> str:
+    """Returns a filesystem-safe slug that does not collide with existing topics or projects."""
+    base = re.sub(r"[^a-z0-9]+", "-", (raw_id or title or "story").lower()).strip("-")[:64].strip("-")
+    if not base:
+        base = "story"
+    slug = base
+    suffix = 2
+    while slug in existing_ids or (PROJECTS_DIR / slug).exists():
+        slug = f"{base[:58]}-{suffix}"
+        suffix += 1
+    return slug
+
+
 def main():
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
@@ -454,9 +467,12 @@ def main():
     if pending_count < 2:
         print(f"\n[AI Generator] Topic queue low ({pending_count} pending). Brainstorming a new true story...")
         existing_titles = [t["title"] for t in topics]
+        existing_ids = {t.get("id", "") for t in topics}
         prompt = f"""Brainstorm ONE viral, unbelievable, but 100% real historical loophole, accidental millionaire, crazy con, or absurd legal event that has NOT been done yet.
-Already used topics:
+Already used topics (do NOT repeat these stories or reuse these ids):
 {json.dumps(existing_titles, indent=2)}
+Existing ids (pick a completely new slug):
+{json.dumps(sorted(existing_ids), indent=2)}
 
 Return a single JSON object:
 {{
@@ -466,6 +482,7 @@ Return a single JSON object:
   "facts": "Summary of the real events, people involved, year, and place."
 }}"""
         new_topic = call_gemini(api_key, prompt)
+        new_topic["id"] = _unique_slug(new_topic.get("id", ""), new_topic.get("title", ""), existing_ids)
         new_topic["status"] = "pending"
         new_topic["style"] = "tall-tale"
 
